@@ -346,3 +346,27 @@ cd web && npx vitest run src/lib/dispatcher.test.ts ผ่าน: ลำดั�
 </details>
 
 ผลของขั้นนี้: [`results/answers/B1-B3.md`](results/answers/B1-B3.md) · [`plan/`](plan/) · [`agent-team/`](agent-team/)
+
+## ซ้อมบน GPU ก่อนระยะ M (19 ธ.ค. 2569 00:31–00:42)
+
+### การตัดสินใจของผู้สอบ
+
+Claude Code ถามว่าจะเปิดเครื่องจริงเลย หรือซ้อมบน GPU สั้น ๆ ก่อน · ผู้สอบเลือก **"ซ้อมบน GPU สั้นๆ ก่อน (แนะนำ)"**:
+เขียนสคริปต์คุมเครื่อง แล้วเปิด sandbox ซ้อมคนละชื่อกับป้ายเครื่อง ราว 20–30 นาที ลองเทรนแบบ DDP และเปิด serve แก้จนผ่าน แล้วค่อยเปิดเครื่องจริง
+
+### สิ่งที่ Claude Code ทำ
+
+- เครื่องซ้อม: Modal Sandbox `rh-32a` ใน app `hw-probe` (ไม่ใช่ป้ายเครื่อง) · `L4:2` · ปิดตัวเองใน 1 ชั่วโมง · ใช้ภาพ validation แทนชุดวัดผลลับ (ชุดลับไม่ขึ้นเครื่องซ้อม) · ไม่มี recorder · ผลซ้อมไม่อยู่ใน `results/`
+- คำสั่งที่รันบนเครื่องซ้อม:
+  - `nvidia-smi` · `python3 -c "import torch; print(torch.cuda.is_available(), torch.cuda.device_count())"` → `True 2` (torch 2.16.0+cu132 · driver 620.70)
+  - `python3 ai/train/prepare_data.py` → 8 วินาที · train 2634 · val 458
+  - `python3 ai/train/train.py --gpus 2 --epochs 2 --budget-min 10` → DDP 2 ใบ · ราว 12 วินาทีต่อ epoch · ได้ `best.pt`
+  - `bash ai/serve/start.sh c3` → 8 process พร้อมใน 17 วินาที · `bash ai/serve/start.sh nginx c3` → **ล้ม**
+  - `loadgen.py --config c3 --levels 8,64,256 --warmup 3 --measure 15 --out-dir /root/rh_out` → 0 error · 64 คนพร้อมกัน 430 คำขอ/วินาที p95 219 ms
+  - `failover.py --n-users 32 --time-scale 0.5 --out-dir /root/rh_out` → error 0 ทุกช่วง · เปิด GPU 1 กลับได้
+
+### ปัญหาที่เจอและการแก้ (Claude Code แก้เอง)
+
+| ปัญหา | สาเหตุ | แก้ |
+|---|---|---|
+| `nginx -t`: `could not build map_hash, you should increase map_hash_bucket_size: 64` | บรรทัด map ของ key (`"Bearer <key 43 ตัว>" 1;`) ยาวกว่า bucket ค่าตั้งต้น 64 ไบต์ · บนเครื่อง dev ทดสอบด้วย key สั้นจึงไม่เจอ | เพิ่ม `map_hash_bucket_size 128;` ในบล็อก `http` ของ `ai/serve/nginx/nginx.conf` · `nginx_c1.conf` · `nginx_c2.conf` · ซ้อมซ้ำ: ไม่มี key 401 · key ผิด 401 · key ถูก 200 กระจายครบ 8 upstream |
