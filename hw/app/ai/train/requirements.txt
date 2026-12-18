@@ -1,0 +1,12 @@
+# ai/train · Python 3.11 (rented GPU machine) · tested with Python 3.12 + CPU torch 2.16 on the dev machine
+# Install torch first with the wheel that matches the machine's CUDA, e.g.
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+# (CPU-only smoke test: --index-url https://download.pytorch.org/whl/cpu)
+ultralytics==8.4.247        # callbacks/DDP behaviour in train_callbacks.py was checked against this version
+huggingface_hub>=0.30       # hf_hub_download of the train / validation parquet only
+pyarrow>=15
+pillow>=10
+numpy>=1.26
+matplotlib>=3.8
+pyyaml>=6
+cloudpickle>=3.1.1        # ultralytics DDP (--gpus 2) pickles the trainer callbacks with it

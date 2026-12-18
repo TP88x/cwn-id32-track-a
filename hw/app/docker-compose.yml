@@ -1,0 +1,86 @@
+# RoadCount · โหมดจำลอง (ดู DESIGN.md หัวข้อ 1 และ 14.1)
+name: roadcount
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: roadcount
+      POSTGRES_PASSWORD: roadcount-local
+      POSTGRES_DB: roadcount
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U roadcount -d roadcount"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  mock-ai-0:
+    build: ./mock-ai
+    environment:
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      AI_API_KEY: ${AI_API_KEY:-mock-local-key}
+      STUDENT_TAG: ${STUDENT_TAG:-hw-32a-2cab5t}
+      PORT: "8000"
+    restart: unless-stopped
+
+  mock-ai-1:
+    build: ./mock-ai
+    environment:
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      AI_API_KEY: ${AI_API_KEY:-mock-local-key}
+      STUDENT_TAG: ${STUDENT_TAG:-hw-32a-2cab5t}
+      PORT: "8000"
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27
+    # เทมเพลตอยู่ที่ nginx/default.conf.template (ของบล็อก NGINX) · envsubst แทน ${AI_API_KEY}
+    environment:
+      AI_API_KEY: ${AI_API_KEY:-mock-local-key}
+      NGINX_ENVSUBST_FILTER: ^AI_
+    volumes:
+      - ./nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./logs:/var/log/hw
+    depends_on:
+      - mock-ai-0
+      - mock-ai-1
+    restart: unless-stopped
+
+  web:
+    build: ./web
+    ports:
+      - "3430:3430"
+    environment:
+      DATABASE_URL: postgres://roadcount:roadcount-local@db:5432/roadcount
+      AI_MODE: ${AI_MODE:-mock}
+      AI_BASE_URL: ${AI_BASE_URL:-http://nginx:8080}
+      AI_API_KEY: ${AI_API_KEY:-mock-local-key}
+      AI_INSTANCE_ID: ${AI_INSTANCE_ID:-}
+      ENABLE_TEST_API: ${ENABLE_TEST_API:-1}
+      TEST_KEY: ${TEST_KEY:-hw-test-key}
+      BUG_MODE: ${BUG_MODE:-0}
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      STUDENT_TAG: ${STUDENT_TAG:-hw-32a-2cab5t}
+      DISPATCH_CONCURRENCY: ${DISPATCH_CONCURRENCY:-4}
+      SESSION_SECRET: ${SESSION_SECRET:-dev-only-session-secret-change-me-0123456789}
+      GIT_COMMIT: ${GIT_COMMIT:-dev}
+      MOCK_UPSTREAM_HOSTS: mock-ai-0,mock-ai-1
+      MOCK_UPSTREAM_PORT: "8000"
+      PORT: "3430"
+    depends_on:
+      db:
+        condition: service_healthy
+      nginx:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3430/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 20s
+    restart: unless-stopped
+
+volumes:
+  dbdata:

@@ -5,6 +5,7 @@
 | ขั้น | ผู้สั่ง → ผู้ทำ | เครื่องมือ |
 |---|---|---|
 | A1–A4 | ผู้สอบ → Claude Code (Opus 5.5) → ตัวช่วย fork 1 ตัวต่อ 1 แทร็ก ทำขนานกับแทร็ก B | Claude Code ใน VS Code · 18 ธ.ค. 2569 |
+| B1–B3 | ผู้สอบ → Claude Code (Opus 5.5) → `dag-planner` + `agent-team` → ลูกทีม yolo1–3 (Claude) และ cyolo1 (Codex) | container `multi-account` · 18 ธ.ค. 2569 |
 
 ---
 
@@ -72,3 +73,276 @@ write hw/results/answers/A1-A4.md with a short summary.
 ```
 
 ผลของขั้นนี้: [`results/answers/A1-A4.md`](results/answers/A1-A4.md)
+
+---
+
+## ระยะ B · B1–B3 (18 ธ.ค. 2569)
+
+ผู้ควบคุมคือ Claude Code (Opus 5.5) ใน VS Code ทีมลูกทีมรันใน container `multi-account` บนเครื่องนี้ (image จากคู่มือ week 02) · บัญชี Claude Team 3 บัญชี (yolo1 · yolo2 · yolo3) และ ChatGPT ฟรี 1 บัญชี (cyolo1) · สกิล `dag-planner` วางแผนและ `agent-team` รันจริง
+
+### พรอมต์ของผู้สอบ
+
+ผู้สอบวางข้อความสรุปจาก session ก่อนหน้า ซึ่งลงท้ายว่า
+
+```text
+พิมพ์ว่า "อ่าน CLAUDE.md แล้วทำระยะ B ต่อ" ได้เลยครับ
+```
+
+แล้วตอบคำถามของ Claude ว่า ทีม AI ให้ตั้งบนเครื่องนี้ตามคู่มือ week 02 และใช้บัญชี Claude ≥ 2 + Codex ≥ 1 · จากนั้นล็อกอินบัญชีเองใน JupyterLab ของ container และสั่ง
+
+```text
+รันเลย
+```
+
+```text
+โอเค รันต่อไป เสร็จแล้วบอก
+```
+
+### คำสั่งที่ Claude Code ใช้
+
+```bash
+python3 dagplan.py doctor
+python3 dagplan.py dag    roadcount-32a        # ตรวจ DAG 13 บล็อก · ไม่มีวง · สายวิกฤต
+python3 dagplan.py plan   roadcount-32a        # KC-QUEST จากโควตาจริง (team.py check/quota)
+python3 dagplan.py plan   roadcount-32a-whatif-nocodex   # What-if: cyolo1 โควตาหมด (cyolo1 เป็นบัญชีสมมติ 0%)
+python3 dagplan.py plan   roadcount-32a-whatif-noyolo1   # What-if: yolo1 โควตาหมด
+python3 dagplan.py export roadcount-32a        # → graph.json แล้วแก้บรรทัดขอบเขตไฟล์ (ด้านล่าง)
+python3 dagplan.py run    roadcount-32a --detach
+python3 team.py run --resume roadcount-32a-20261218-211724   # รันใหม่เฉพาะ B10 B11 B12 (ดู plan/REPORT.md)
+python3 dagplan.py report roadcount-32a
+```
+
+หลัง `export` Claude แทนบรรทัด "ห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ <output>" ในพรอมต์ทุกบล็อกด้วยข้อความนี้ (เพราะบล็อกส่วนใหญ่ต้องเขียน test route หรือสคริปต์คู่กับไฟล์หลัก)
+
+```text
+ห้ามแก้หรือลบไฟล์ของบล็อกอื่น · บล็อกนี้เขียนได้เฉพาะ <output> และไฟล์อื่นที่รายละเอียดงานหรือเกณฑ์เสร็จของบล็อกนี้ระบุ (เช่นไฟล์ test route หรือสคริปต์ของบล็อกนี้) · ห้ามแก้ web/package.json และ lockfile (ถ้าต้องการ dependency เพิ่ม ให้ใส่บรรทัด BOARD: ขอ dependency ... ในคำตอบ ให้บล็อกรวม B13 เพิ่ม) · Python ของ ai/ ใส่ใน requirements.txt ของโฟลเดอร์ตัวเอง
+```
+
+### พรอมต์ที่ส่งให้ลูกทีมแต่ละบล็อก
+
+สร้างจาก [`plan/blocks.json`](plan/blocks.json) ด้วย `dagplan.py export roadcount-32a` (แก้บรรทัดขอบเขตไฟล์ตามที่อธิบายข้างบน) · `team.py` ต่อท้ายผลของบล็อกที่ต้องรอ (handoff) และคำสั่งรูปแบบคำตอบให้เองตอนส่ง
+
+<details><summary>เป้าหมายรวม (goal) ที่ส่งไปกับทุกบล็อก</summary>
+
+```text
+สร้างระบบ RoadCount (โจทย์ 1 · แทร็ก A · เลขผู้สอบ 32 · STUDENT_TAG=hw-32a-2cab5t · SEED=1980126940 · nonce 2cab5tp5zu17) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/a/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/01_roadcount.md ชนะทุกอย่างถ้าขัดกัน · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab1_yolo · lab6_microbatch_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (ultralytics · FastAPI) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32a-2cab5t
+```
+</details>
+
+<details><summary>B01 · โครงโปรเจกต์ + docker compose + schema · yolo</summary>
+
+```text
+เป้าหมายรวมของโปรเจกต์: สร้างระบบ RoadCount (โจทย์ 1 · แทร็ก A · เลขผู้สอบ 32 · STUDENT_TAG=hw-32a-2cab5t · SEED=1980126940 · nonce 2cab5tp5zu17) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/a/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/01_roadcount.md ชนะทุกอย่างถ้าขัดกัน · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab1_yolo · lab6_microbatch_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (ultralytics · FastAPI) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32a-2cab5t
+คุณรับผิดชอบบล็อก B01 (1 ใน 13 บล็อก): โครงโปรเจกต์ + docker compose + schema
+รายละเอียดงาน: สร้าง docker-compose.yml (web พอร์ต 3430 · db postgres:16 · nginx · mock-ai-0 · mock-ai-1 ตาม DESIGN.md หัวข้อ 1 และ 14.1) · .env.example ตาม DESIGN.md หัวข้อ 14.1 · โครง Next.js 15 ใน web/ (package.json ที่มี dependency ครบสำหรับทุกบล็อก: next react react-dom pg bcryptjs jose zod vitest @types/* · tsconfig · next.config · Dockerfile) · web/src/lib/config.ts อ่าน env ทั้งหมดและมีฟังก์ชัน bugMode() · web/src/lib/db.ts (pool + query helper) · web/db/migrations/001_init.sql ตาม ER ใน DESIGN.md หัวข้อ 2 · migrate และ seed 4 บัญชีตอนเว็บเริ่ม (DESIGN.md หัวข้อ 14.2) · โฟลเดอร์ logs/ (มี .gitkeep) · ห้ามเขียนโค้ดกติกา หน้าเว็บ หรือ Dispatcher (เป็นของบล็อกอื่น) แต่วางไฟล์ว่างที่มี export ชื่อตาม DESIGN ไว้ได้
+ไฟล์ผลที่ต้องเขียน: /workspace/plans/roadcount-32a/app/docker-compose.yml (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/roadcount-32a/app)
+เกณฑ์เสร็จ (ต้องตรวจได้): docker compose config -q ผ่าน · มี service web db nginx mock-ai-0 mock-ai-1 · cd web && npm install && npx tsc --noEmit ผ่าน
+ห้ามแก้หรือลบไฟล์ของบล็อกอื่น · บล็อกนี้เขียนได้เฉพาะ docker-compose.yml และไฟล์อื่นที่รายละเอียดงานหรือเกณฑ์เสร็จของบล็อกนี้ระบุ (เช่นไฟล์ test route หรือสคริปต์ของบล็อกนี้) · ห้ามแก้ web/package.json และ lockfile (ถ้าต้องการ dependency เพิ่ม ให้ใส่บรรทัด BOARD: ขอ dependency ... ในคำตอบ ให้บล็อกรวม B13 เพิ่ม) · Python ของ ai/ ใส่ใน requirements.txt ของโฟลเดอร์ตัวเอง
+ห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้
+เมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่
+```
+</details>
+
+<details><summary>B02 · กติกาสถานะ R1–R4 + G7 + BUG_MODE · review</summary>
+
+```text
+เป้าหมายรวมของโปรเจกต์: สร้างระบบ RoadCount (โจทย์ 1 · แทร็ก A · เลขผู้สอบ 32 · STUDENT_TAG=hw-32a-2cab5t · SEED=1980126940 · nonce 2cab5tp5zu17) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/a/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/01_roadcount.md ชนะทุกอย่างถ้าขัดกัน · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab1_yolo · lab6_microbatch_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (ultralytics · FastAPI) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32a-2cab5t
+คุณรับผิดชอบบล็อก B02 (1 ใน 13 บล็อก): กติกาสถานะ R1–R4 + G7 + BUG_MODE
+รายละเอียดงาน: ฟังก์ชันเดียวคิดสถานะจาก answer {car,bus,truck} + ขนาดภาพจริง (ด้านสั้น) ตามโจทย์ข้อหัวข้อ 5 และ DESIGN.md หัวข้อ 7 · เทียบด้วยจำนวนเต็ม (H*100 > 40*T) · BUG_MODE อ่านผ่าน bugMode() ใน config.ts เท่านั้น · เขียน unit test ใน web/src/lib/rules.test.ts ด้วย vitest
+ไฟล์ผลที่ต้องเขียน: /workspace/plans/roadcount-32a/app/web/src/lib/rules.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/roadcount-32a/app)
+เกณฑ์เสร็จ (ต้องตรวจได้): cd web && npx vitest run src/lib/rules.test.ts ผ่าน · ทดสอบครบทุกค่าขอบของ R1–R4 และ TC-PRI-1 ใน TEST-DATA.md เมื่อ BUG_MODE=0 · และเมื่อ BUG_MODE=1 ผิดตรงตาม BUGS-SECRET.md เพียง 2 จุดของ rules.ts
+ไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):
+- /workspace/plans/roadcount-32a/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์ + docker compose + schema)
+ห้ามแก้หรือลบไฟล์ของบล็อกอื่น · บล็อกนี้เขียนได้เฉพาะ web/src/lib/rules.ts และไฟล์อื่นที่รายละเอียดงานหรือเกณฑ์เสร็จของบล็อกนี้ระบุ (เช่นไฟล์ test route หรือสคริปต์ของบล็อกนี้) · ห้ามแก้ web/package.json และ lockfile (ถ้าต้องการ dependency เพิ่ม ให้ใส่บรรทัด BOARD: ขอ dependency ... ในคำตอบ ให้บล็อกรวม B13 เพิ่ม) · Python ของ ai/ ใส่ใน requirements.txt ของโฟลเดอร์ตัวเอง
+ห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้
+เมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่
+
+เกณฑ์ที่ผู้ตรวจใช้ (criteria):
+cd web && npx vitest run src/lib/rules.test.ts ผ่าน · ทดสอบครบทุกค่าขอบของ R1–R4 และ TC-PRI-1 ใน TEST-DATA.md เมื่อ BUG_MODE=0 · และเมื่อ BUG_MODE=1 ผิดตรงตาม BUGS-SECRET.md เพียง 2 จุดของ rules.ts · ไฟล์ /workspace/plans/roadcount-32a/app/web/src/lib/rules.ts มีอยู่จริงและตรงโจทย์ (เปิดไฟล์ตรวจเอง)
+```
+</details>
+
+<details><summary>B03 · รับชุดงาน G1 G2 G3 G6 + API ส่งชุด · yolo</summary>
+
+```text
+เป้าหมายรวมของโปรเจกต์: สร้างระบบ RoadCount (โจทย์ 1 · แทร็ก A · เลขผู้สอบ 32 · STUDENT_TAG=hw-32a-2cab5t · SEED=1980126940 · nonce 2cab5tp5zu17) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/a/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/01_roadcount.md ชนะทุกอย่างถ้าขัดกัน · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab1_yolo · lab6_microbatch_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (ultralytics · FastAPI) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32a-2cab5t
+คุณรับผิดชอบบล็อก B03 (1 ใน 13 บล็อก): รับชุดงาน G1 G2 G3 G6 + API ส่งชุด
+รายละเอียดงาน: ตรวจ G1 G2 G3 G6 ตาม DESIGN.md หัวข้อ 6.1 6.4 6.5 และ REQUIREMENTS.md · ปฏิเสธทั้งชุดเมื่อผิดข้อใด · Retry-After = max(60, ceil((P+n-200)/8)*60) · อ่านกว้าง/สูงจาก header ภาพเก็บลง DB · BUG-3 ตาม BUGS-SECRET.md ผ่าน bugMode() · บันทึกรายการเป็น QUEUED ใน transaction เดียว · route ที่ web/src/app/api/batches/route.ts
+ไฟล์ผลที่ต้องเขียน: /workspace/plans/roadcount-32a/app/web/src/lib/admission.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/roadcount-32a/app)
+เกณฑ์เสร็จ (ต้องตรวจได้): cd web && npx vitest run src/lib/admission.test.ts ผ่าน: ขนาดชุด 0/30/31 · ไฟล์ 5 MB พอดีและเกิน 1 ไบต์ · magic bytes · ด่วน 5/6 · P+n 199/200/201 กับ Retry-After=60 · มี route POST /api/batches
+ไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):
+- /workspace/plans/roadcount-32a/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์ + docker compose + schema)
+ห้ามแก้หรือลบไฟล์ของบล็อกอื่น · บล็อกนี้เขียนได้เฉพาะ web/src/lib/admission.ts และไฟล์อื่นที่รายละเอียดงานหรือเกณฑ์เสร็จของบล็อกนี้ระบุ (เช่นไฟล์ test route หรือสคริปต์ของบล็อกนี้) · ห้ามแก้ web/package.json และ lockfile (ถ้าต้องการ dependency เพิ่ม ให้ใส่บรรทัด BOARD: ขอ dependency ... ในคำตอบ ให้บล็อกรวม B13 เพิ่ม) · Python ของ ai/ ใส่ใน requirements.txt ของโฟลเดอร์ตัวเอง
+ห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้
+เมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่
+```
+</details>
+
+<details><summary>B04 · Outbox + Dispatcher G4 G5 + API ทดสอบ · review</summary>
+
+```text
+เป้าหมายรวมของโปรเจกต์: สร้างระบบ RoadCount (โจทย์ 1 · แทร็ก A · เลขผู้สอบ 32 · STUDENT_TAG=hw-32a-2cab5t · SEED=1980126940 · nonce 2cab5tp5zu17) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/a/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/01_roadcount.md ชนะทุกอย่างถ้าขัดกัน · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab1_yolo · lab6_microbatch_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (ultralytics · FastAPI) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32a-2cab5t
+คุณรับผิดชอบบล็อก B04 (1 ใน 13 บล็อก): Outbox + Dispatcher G4 G5 + API ทดสอบ
+รายละเอียดงาน: ทำตาม DESIGN.md หัวข้อ 5 (API contract ไป NGINX · header Authorization X-Item-Id X-Item-Name X-Attempt) และ 6.2 6.3 6.6 · หยิบด้วย FOR UPDATE SKIP LOCKED · data-seq ตั้งครั้งเดียวตอนหยิบครั้งแรก · reset ตั้ง next_seq=1 · เริ่มจาก web/src/instrumentation.ts · บันทึก upstream (X-Upstream) และ request_id (X-Request-Id) ต่อครั้งในตาราง attempts · เรียก rules.ts ของ B02 คิดสถานะ
+ไฟล์ผลที่ต้องเขียน: /workspace/plans/roadcount-32a/app/web/src/lib/dispatcher.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/roadcount-32a/app)
+เกณฑ์เสร็จ (ต้องตรวจได้): cd web && npx vitest run src/lib/dispatcher.test.ts ผ่าน: ลำดับ 4:1 ตามตัวอย่าง V9 · ลองซ้ำรวม 3 ครั้งส่ง X-Attempt 1-3 · fail2 ได้ผลที่ครั้ง 3 · poison เป็น ERROR attempts=3 · timeout 60 s · มี route /api/test/reset และ /api/test/dispatcher
+ไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):
+- /workspace/plans/roadcount-32a/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์ + docker compose + schema)
+- /workspace/plans/roadcount-32a/app/web/src/lib/rules.ts (ผลของ B02: กติกาสถานะ R1–R4 + G7 + BUG_MODE)
+ห้ามแก้หรือลบไฟล์ของบล็อกอื่น · บล็อกนี้เขียนได้เฉพาะ web/src/lib/dispatcher.ts และไฟล์อื่นที่รายละเอียดงานหรือเกณฑ์เสร็จของบล็อกนี้ระบุ (เช่นไฟล์ test route หรือสคริปต์ของบล็อกนี้) · ห้ามแก้ web/package.json และ lockfile (ถ้าต้องการ dependency เพิ่ม ให้ใส่บรรทัด BOARD: ขอ dependency ... ในคำตอบ ให้บล็อกรวม B13 เพิ่ม) · Python ของ ai/ ใส่ใน requirements.txt ของโฟลเดอร์ตัวเอง
+ห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้
+เมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่
+
+เกณฑ์ที่ผู้ตรวจใช้ (criteria):
+cd web && npx vitest run src/lib/dispatcher.test.ts ผ่าน: ลำดับ 4:1 ตามตัวอย่าง V9 · ลองซ้ำรวม 3 ครั้งส่ง X-Attempt 1-3 · fail2 ได้ผลที่ครั้ง 3 · poison เป็น ERROR attempts=3 · timeout 60 s · มี route /api/test/reset และ /api/test/dispatcher · ไฟล์ /workspace/plans/roadcount-32a/app/web/src/lib/dispatcher.ts มีอยู่จริงและตรงโจทย์ (เปิดไฟล์ตรวจเอง)
+```
+</details>
+
+<details><summary>B05 · mock-ai 2 ตัว + NGINX โหมดจำลอง · cyolo</summary>
+
+```text
+เป้าหมายรวมของโปรเจกต์: สร้างระบบ RoadCount (โจทย์ 1 · แทร็ก A · เลขผู้สอบ 32 · STUDENT_TAG=hw-32a-2cab5t · SEED=1980126940 · nonce 2cab5tp5zu17) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/a/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/01_roadcount.md ชนะทุกอย่างถ้าขัดกัน · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab1_yolo · lab6_microbatch_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (ultralytics · FastAPI) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32a-2cab5t
+คุณรับผิดชอบบล็อก B05 (1 ใน 13 บล็อก): mock-ai 2 ตัว + NGINX โหมดจำลอง
+รายละเอียดงาน: mock ตาม DESIGN.md หัวข้อ 14.3 (ไม่มี state · หน่วง MOCK_DELAY_MS · กรอบ conf 0.9 · conf_threshold 0.25 · imgsz 640) · NGINX ตาม DESIGN.md หัวข้อ 11: least_conn · proxy_next_upstream error timeout non_idempotent · max_fails=1 fail_timeout=10s · ตรวจ API key · แนบ X-Upstream และ X-Request-Id · ล็อกลง /var/log/hw (mount เป็น ./logs)
+ไฟล์ผลที่ต้องเขียน: /workspace/plans/roadcount-32a/app/mock-ai/server.js (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/roadcount-32a/app)
+เกณฑ์เสร็จ (ต้องตรวจได้): node mock-ai/server.js ตอบตาม API contract: ชื่อ c12_b1_t3_a.jpg ได้ 12/1/3 · ชื่ออื่นได้ c5_b0_t0 · poison ได้ 500 เสมอ · fail2 ได้ 500 เมื่อ X-Attempt<=2 · nginx/nginx.conf ผ่าน nginx -t และมี log_format ตาม README หัวข้อรูปแบบล็อก NGINX
+ไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):
+- /workspace/plans/roadcount-32a/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์ + docker compose + schema)
+ห้ามแก้หรือลบไฟล์ของบล็อกอื่น · บล็อกนี้เขียนได้เฉพาะ mock-ai/server.js และไฟล์อื่นที่รายละเอียดงานหรือเกณฑ์เสร็จของบล็อกนี้ระบุ (เช่นไฟล์ test route หรือสคริปต์ของบล็อกนี้) · ห้ามแก้ web/package.json และ lockfile (ถ้าต้องการ dependency เพิ่ม ให้ใส่บรรทัด BOARD: ขอ dependency ... ในคำตอบ ให้บล็อกรวม B13 เพิ่ม) · Python ของ ai/ ใส่ใน requirements.txt ของโฟลเดอร์ตัวเอง
+ห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้
+เมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่
+```
+</details>
+
+<details><summary>B06 · หน้าเว็บหลัก + ล็อกอิน + สิทธิ์ + แก้ผล · yolo</summary>
+
+```text
+เป้าหมายรวมของโปรเจกต์: สร้างระบบ RoadCount (โจทย์ 1 · แทร็ก A · เลขผู้สอบ 32 · STUDENT_TAG=hw-32a-2cab5t · SEED=1980126940 · nonce 2cab5tp5zu17) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/a/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/01_roadcount.md ชนะทุกอย่างถ้าขัดกัน · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab1_yolo · lab6_microbatch_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (ultralytics · FastAPI) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32a-2cab5t
+คุณรับผิดชอบบล็อก B06 (1 ใน 13 บล็อก): หน้าเว็บหลัก + ล็อกอิน + สิทธิ์ + แก้ผล
+รายละเอียดงาน: หน้า /login /submit /results (กรอง ดูภาพพร้อมกรอบ เหตุผลของสถานะ) /review (แก้ผล G8 เก็บสถานะเดิม ผู้แก้ เวลา) · session cookie ด้วย jose · G12 ตาม REQUIREMENTS.md · data-testid และ data-* (data-seq data-attempts data-upstream data-urgent ฯลฯ) ตาม DESIGN.md หัวข้อ 14.4 ตรงทุกตัวอักษร · build-stamp · /api/health · นับตัวอักษรเป็น code point หลัง trim
+ไฟล์ผลที่ต้องเขียน: /workspace/plans/roadcount-32a/app/web/src/app/results/page.tsx (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/roadcount-32a/app)
+เกณฑ์เสร็จ (ต้องตรวจได้): ทุกหน้าและทุก data-testid ใน DESIGN.md หัวข้อ 14.4 มีครบ (ยกเว้นหน้า report และ telemetry) · ล็อกอิน 4 บัญชีได้ รหัสผิดเข้าไม่ได้ · G8 เหตุผล 9/10/11 ตัวอักษร · G12 ครบ · npx tsc --noEmit ผ่าน
+ไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):
+- /workspace/plans/roadcount-32a/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์ + docker compose + schema)
+- /workspace/plans/roadcount-32a/app/web/src/lib/admission.ts (ผลของ B03: รับชุดงาน G1 G2 G3 G6 + API ส่งชุด)
+ห้ามแก้หรือลบไฟล์ของบล็อกอื่น · บล็อกนี้เขียนได้เฉพาะ web/src/app/results/page.tsx และไฟล์อื่นที่รายละเอียดงานหรือเกณฑ์เสร็จของบล็อกนี้ระบุ (เช่นไฟล์ test route หรือสคริปต์ของบล็อกนี้) · ห้ามแก้ web/package.json และ lockfile (ถ้าต้องการ dependency เพิ่ม ให้ใส่บรรทัด BOARD: ขอ dependency ... ในคำตอบ ให้บล็อกรวม B13 เพิ่ม) · Python ของ ai/ ใส่ใน requirements.txt ของโฟลเดอร์ตัวเอง
+ห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้
+เมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่
+```
+</details>
+
+<details><summary>B07 · รายงานรายวัน CSV + /telemetry · yolo</summary>
+
+```text
+เป้าหมายรวมของโปรเจกต์: สร้างระบบ RoadCount (โจทย์ 1 · แทร็ก A · เลขผู้สอบ 32 · STUDENT_TAG=hw-32a-2cab5t · SEED=1980126940 · nonce 2cab5tp5zu17) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/a/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/01_roadcount.md ชนะทุกอย่างถ้าขัดกัน · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab1_yolo · lab6_microbatch_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (ultralytics · FastAPI) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32a-2cab5t
+คุณรับผิดชอบบล็อก B07 (1 ใน 13 บล็อก): รายงานรายวัน CSV + /telemetry
+รายละเอียดงาน: ตาม DESIGN.md หัวข้อ 9 10 และ README กติกา G9 G10 G11 · ใช้สถานะหลังการแก้ผล · วันตามเวลา Asia/Bangkok · /telemetry แสดง upstream-row ต่อ upstream พร้อม data-count และจำที่อยู่ upstream ตั้งแต่เริ่ม (DNS ของ mock-ai-1 หายเมื่อ stop) · ผู้ดูแลระบบเท่านั้น
+ไฟล์ผลที่ต้องเขียน: /workspace/plans/roadcount-32a/app/web/src/lib/report.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/roadcount-32a/app)
+เกณฑ์เสร็จ (ต้องตรวจได้): cd web && npx vitest run src/lib/report.test.ts ผ่าน: ok_rate ปัดครึ่งขึ้น 1 ตำแหน่ง · NA เมื่อตัวหาร 0 · สีแดงเมื่อ < 70.0 ที่ 69.9/70.0/70.1 · CSV คอลัมน์ date,unit,total,ok,warn,alert,invalid,error,ok_rate · หน้า /report และ /telemetry มี data-testid ตาม DESIGN
+ไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):
+- /workspace/plans/roadcount-32a/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์ + docker compose + schema)
+ห้ามแก้หรือลบไฟล์ของบล็อกอื่น · บล็อกนี้เขียนได้เฉพาะ web/src/lib/report.ts และไฟล์อื่นที่รายละเอียดงานหรือเกณฑ์เสร็จของบล็อกนี้ระบุ (เช่นไฟล์ test route หรือสคริปต์ของบล็อกนี้) · ห้ามแก้ web/package.json และ lockfile (ถ้าต้องการ dependency เพิ่ม ให้ใส่บรรทัด BOARD: ขอ dependency ... ในคำตอบ ให้บล็อกรวม B13 เพิ่ม) · Python ของ ai/ ใส่ใน requirements.txt ของโฟลเดอร์ตัวเอง
+ห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้
+เมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่
+```
+</details>
+
+<details><summary>B08 · ตารางแปลง category 12 ชนิด → 3 คลาส · debate</summary>
+
+```text
+เป้าหมายรวมของโปรเจกต์: สร้างระบบ RoadCount (โจทย์ 1 · แทร็ก A · เลขผู้สอบ 32 · STUDENT_TAG=hw-32a-2cab5t · SEED=1980126940 · nonce 2cab5tp5zu17) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/a/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/01_roadcount.md ชนะทุกอย่างถ้าขัดกัน · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab1_yolo · lab6_microbatch_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (ultralytics · FastAPI) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32a-2cab5t
+คุณรับผิดชอบบล็อก B08 (1 ใน 13 บล็อก): ตารางแปลง category 12 ชนิด → 3 คลาส
+รายละเอียดงาน: ตอบเนื้อหาไฟล์ JSON ทั้งไฟล์ในคำตอบ · ตรวจเทียบชื่อ category ของ dataset จริงบน Hugging Face (features ของ objects.category) กับตารางของโจทย์ · ถ้าเลข 0 มีอยู่ใน dataset ให้ระบุว่าไม่นับ
+ผลของบล็อกนี้คือเนื้อหาของไฟล์ /workspace/plans/roadcount-32a/app/ai/train/class-map.json — ตอบเป็นเนื้อหาไฟล์ฉบับเต็มในคำตอบ ไม่ต้องเขียนไฟล์เอง (ระบบบันทึกคำตอบที่ถูกลงไฟล์นี้ให้)
+เกณฑ์เสร็จ (ต้องตรวจได้): JSON ที่ map เลข category 1-12 ของ Francesco/vehicles-q0x2v ไป car=0 bus=1 truck=2 ตรงกับตารางในโจทย์ข้อหัวข้อ 2 ทุกเลข และระบุ category ที่ไม่ใช้ (ถ้ามี) พร้อมเหตุผล
+ห้ามแก้หรือลบไฟล์ใด ๆ ใน app/
+ตอบเนื้อหาไฟล์ฉบับเต็มเท่านั้น
+```
+</details>
+
+<details><summary>B09 · เตรียมข้อมูล + สคริปต์เทรน YOLO11s · yolo</summary>
+
+```text
+เป้าหมายรวมของโปรเจกต์: สร้างระบบ RoadCount (โจทย์ 1 · แทร็ก A · เลขผู้สอบ 32 · STUDENT_TAG=hw-32a-2cab5t · SEED=1980126940 · nonce 2cab5tp5zu17) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/a/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/01_roadcount.md ชนะทุกอย่างถ้าขัดกัน · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab1_yolo · lab6_microbatch_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (ultralytics · FastAPI) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32a-2cab5t
+คุณรับผิดชอบบล็อก B09 (1 ใน 13 บล็อก): เตรียมข้อมูล + สคริปต์เทรน YOLO11s
+รายละเอียดงาน: prepare_data.py: ดาวน์โหลด Francesco/vehicles-q0x2v ใช้เฉพาะ split train และ validation (ห้าม test) แปลงเป็น YOLO format ด้วย class-map จาก {{file:B08}} (ถ้า ai/train/class-map.json ยังไม่มี ให้อ่านจากไฟล์นั้น) · เขียน split.json และ DATA-CARD.md · train.py: yolo11s.pt fine-tune 3 คลาส seed=SEED ทุกไลบรารี · หยุดเองก่อน 55 นาที · callback เขียน train-log.csv ทุก step พร้อม ts_utc และ val-log.csv ทุก epoch · เลือก best.pt และ conf_threshold จาก validation · ใช้ GPU 0 หรือ DDP 2 ใบตาม flag · เขียนลง --out (ค่าเริ่มต้น ~/hw/results/train) · ดูแนวคิดจาก lab1_yolo
+ไฟล์ผลที่ต้องเขียน: /workspace/plans/roadcount-32a/app/ai/train/train.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/roadcount-32a/app)
+เกณฑ์เสร็จ (ต้องตรวจได้): python ai/train/prepare_data.py --limit 8 และ python ai/train/train.py --smoke (CPU · 1 epoch · 8 ภาพ) รันจบ · เขียน split.json train-config.json train-log.csv val-log.csv curves.png model-card.json ตามรูปแบบใน README หัวข้อรูปแบบของไฟล์ผล
+ไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):
+- {{file:B08}} (ผลของ B08: ตารางแปลง category 12 ชนิด → 3 คลาส)
+ห้ามแก้หรือลบไฟล์ของบล็อกอื่น · บล็อกนี้เขียนได้เฉพาะ ai/train/train.py และไฟล์อื่นที่รายละเอียดงานหรือเกณฑ์เสร็จของบล็อกนี้ระบุ (เช่นไฟล์ test route หรือสคริปต์ของบล็อกนี้) · ห้ามแก้ web/package.json และ lockfile (ถ้าต้องการ dependency เพิ่ม ให้ใส่บรรทัด BOARD: ขอ dependency ... ในคำตอบ ให้บล็อกรวม B13 เพิ่ม) · Python ของ ai/ ใส่ใน requirements.txt ของโฟลเดอร์ตัวเอง
+ห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้
+เมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่
+```
+</details>
+
+<details><summary>B10 · Serving FastAPI micro-batching + NGINX ฝั่ง GPU · yolo</summary>
+
+```text
+เป้าหมายรวมของโปรเจกต์: สร้างระบบ RoadCount (โจทย์ 1 · แทร็ก A · เลขผู้สอบ 32 · STUDENT_TAG=hw-32a-2cab5t · SEED=1980126940 · nonce 2cab5tp5zu17) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/a/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/01_roadcount.md ชนะทุกอย่างถ้าขัดกัน · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab1_yolo · lab6_microbatch_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (ultralytics · FastAPI) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32a-2cab5t
+คุณรับผิดชอบบล็อก B10 (1 ใน 13 บล็อก): Serving FastAPI micro-batching + NGINX ฝั่ง GPU
+รายละเอียดงาน: ตาม README หัวข้อ 2 แทร็ก · การวัด Serving · schema ของ predictions.jsonl (raw มี boxes cls conf · conf_threshold · imgsz) · โหลด weights จาก env WEIGHTS · baseline ใช้ COCO 2/5/7 ตามโจทย์ข้อหัวข้อ 3 เลือกด้วยช่อง model · NGINX ฝั่ง GPU ใช้ log_format เดียวกับ nginx/nginx.conf ของ B05 · API key อยู่ในไฟล์ include ที่ไม่ commit · ดูแนวคิดจาก lab6_microbatch_lb
+ไฟล์ผลที่ต้องเขียน: /workspace/plans/roadcount-32a/app/ai/serve/server.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/roadcount-32a/app)
+เกณฑ์เสร็จ (ต้องตรวจได้): server.py รับ API contract เดียวกับ mock (POST /v1/detect) ตอบ raw ตาม schema แทร็ก A และ answer · micro-batching MAX_BATCH รอ MAX_WAIT_MS · start.sh เปิด 4 process ต่อ GPU พอร์ต 8101-8104 (CUDA_VISIBLE_DEVICES=0) และ 8201-8204 (=1) · ai/serve/nginx/nginx.conf nginx_c1.conf nginx_c2.conf ผ่าน nginx -t · ทดสอบบน CPU ด้วย yolo11s.pt ได้
+ไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):
+- /workspace/plans/roadcount-32a/app/mock-ai/server.js (ผลของ B05: mock-ai 2 ตัว + NGINX โหมดจำลอง)
+ห้ามแก้หรือลบไฟล์ของบล็อกอื่น · บล็อกนี้เขียนได้เฉพาะ ai/serve/server.py และไฟล์อื่นที่รายละเอียดงานหรือเกณฑ์เสร็จของบล็อกนี้ระบุ (เช่นไฟล์ test route หรือสคริปต์ของบล็อกนี้) · ห้ามแก้ web/package.json และ lockfile (ถ้าต้องการ dependency เพิ่ม ให้ใส่บรรทัด BOARD: ขอ dependency ... ในคำตอบ ให้บล็อกรวม B13 เพิ่ม) · Python ของ ai/ ใส่ใน requirements.txt ของโฟลเดอร์ตัวเอง
+ห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้
+เมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่
+```
+</details>
+
+<details><summary>B11 · วัดคุณภาพบนชุดวัดผลลับ + validation · yolo</summary>
+
+```text
+เป้าหมายรวมของโปรเจกต์: สร้างระบบ RoadCount (โจทย์ 1 · แทร็ก A · เลขผู้สอบ 32 · STUDENT_TAG=hw-32a-2cab5t · SEED=1980126940 · nonce 2cab5tp5zu17) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/a/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/01_roadcount.md ชนะทุกอย่างถ้าขัดกัน · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab1_yolo · lab6_microbatch_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (ultralytics · FastAPI) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32a-2cab5t
+คุณรับผิดชอบบล็อก B11 (1 ใน 13 บล็อก): วัดคุณภาพบนชุดวัดผลลับ + validation
+รายละเอียดงาน: ตาม README หัวข้อ การวัดคุณภาพบนชุดวัดผลลับ · ค่าที่ได้จาก nonce (ORDER) · schema ของ predictions.jsonl · answer คำนวณซ้ำจาก raw ได้ · ห้ามส่งภาพชุดวัดผลลับออกนอกเครื่องที่เช่า · เขียนลง ~/hw/results/quality
+ไฟล์ผลที่ต้องเขียน: /workspace/plans/roadcount-32a/app/ai/eval/eval_quality.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/roadcount-32a/app)
+เกณฑ์เสร็จ (ต้องตรวจได้): eval_quality.py ส่งทุกรายการตาม ORDER ผ่าน NGINX ด้วย request_id ของตัวเอง เขียน predictions.jsonl / baseline_predictions.jsonl ตาม schema · metrics.py คำนวณ status_agreement และ wape ได้ตรงกับตัวอย่างคำนวณด้วยมือในโจทย์ข้อหัวข้อ 6 (50.0 · 7.5 · 0.0 · 9.1) · val_predictions.jsonl สำหรับ validation
+ไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):
+- /workspace/plans/roadcount-32a/app/ai/serve/server.py (ผลของ B10: Serving FastAPI micro-batching + NGINX ฝั่ง GPU)
+ห้ามแก้หรือลบไฟล์ของบล็อกอื่น · บล็อกนี้เขียนได้เฉพาะ ai/eval/eval_quality.py และไฟล์อื่นที่รายละเอียดงานหรือเกณฑ์เสร็จของบล็อกนี้ระบุ (เช่นไฟล์ test route หรือสคริปต์ของบล็อกนี้) · ห้ามแก้ web/package.json และ lockfile (ถ้าต้องการ dependency เพิ่ม ให้ใส่บรรทัด BOARD: ขอ dependency ... ในคำตอบ ให้บล็อกรวม B13 เพิ่ม) · Python ของ ai/ ใส่ใน requirements.txt ของโฟลเดอร์ตัวเอง
+ห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้
+เมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่
+```
+</details>
+
+<details><summary>B12 · ยิงโหลด 3 แบบ + Failover + summary · yolo</summary>
+
+```text
+เป้าหมายรวมของโปรเจกต์: สร้างระบบ RoadCount (โจทย์ 1 · แทร็ก A · เลขผู้สอบ 32 · STUDENT_TAG=hw-32a-2cab5t · SEED=1980126940 · nonce 2cab5tp5zu17) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/a/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/01_roadcount.md ชนะทุกอย่างถ้าขัดกัน · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab1_yolo · lab6_microbatch_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (ultralytics · FastAPI) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32a-2cab5t
+คุณรับผิดชอบบล็อก B12 (1 ใน 13 บล็อก): ยิงโหลด 3 แบบ + Failover + summary
+รายละเอียดงาน: ทุกคำขอมี request_id ที่ตรงกับ nginx_access.log 1:1 · บันทึกเวลาจบฝั่งผู้เรียกเพื่อเทียบ $msec (≤ 2.0 s) · เขียนลง ~/hw/results/serving
+ไฟล์ผลที่ต้องเขียน: /workspace/plans/roadcount-32a/app/ai/loadgen/loadgen.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/roadcount-32a/app)
+เกณฑ์เสร็จ (ต้องตรวจได้): loadgen.py ยิงตาม README หัวข้อ การวัด Serving ทั้ง 3 แบบ (ผู้ใช้ u ครั้ง j ใช้ ORDER[(u+j)%len]) เขียน loadgen_raw.jsonl ทุกคำขอ · summarize.py คำนวณ p95 throughput error ความจุ จาก loadgen_raw.jsonl ลง summary.json · failover.py บันทึก failover_timeline.json · ทดสอบกับ mock ผ่าน
+ไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):
+- /workspace/plans/roadcount-32a/app/ai/serve/server.py (ผลของ B10: Serving FastAPI micro-batching + NGINX ฝั่ง GPU)
+ห้ามแก้หรือลบไฟล์ของบล็อกอื่น · บล็อกนี้เขียนได้เฉพาะ ai/loadgen/loadgen.py และไฟล์อื่นที่รายละเอียดงานหรือเกณฑ์เสร็จของบล็อกนี้ระบุ (เช่นไฟล์ test route หรือสคริปต์ของบล็อกนี้) · ห้ามแก้ web/package.json และ lockfile (ถ้าต้องการ dependency เพิ่ม ให้ใส่บรรทัด BOARD: ขอ dependency ... ในคำตอบ ให้บล็อกรวม B13 เพิ่ม) · Python ของ ai/ ใส่ใน requirements.txt ของโฟลเดอร์ตัวเอง
+ห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้
+เมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่
+```
+</details>
+
+<details><summary>B13 · รวมระบบ + ทดสอบ V1–V17 แบบอัตโนมัติ · yolo</summary>
+
+```text
+เป้าหมายรวมของโปรเจกต์: สร้างระบบ RoadCount (โจทย์ 1 · แทร็ก A · เลขผู้สอบ 32 · STUDENT_TAG=hw-32a-2cab5t · SEED=1980126940 · nonce 2cab5tp5zu17) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/a/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/01_roadcount.md ชนะทุกอย่างถ้าขัดกัน · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab1_yolo · lab6_microbatch_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (ultralytics · FastAPI) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32a-2cab5t
+คุณรับผิดชอบบล็อก B13 (1 ใน 13 บล็อก): รวมระบบ + ทดสอบ V1–V17 แบบอัตโนมัติ
+รายละเอียดงาน: บล็อกรวม แก้ไฟล์ของบล็อกอื่นได้ · ใช้ docker ใน container (Docker-in-Docker) · ตรวจตาม README หัวข้อ ข้อกำหนดของเว็บเพื่อการตรวจ ข้อ 5 (V1–V17) · ทำให้ npx tsc --noEmit และ npx vitest run ผ่านทั้งหมด
+ไฟล์ผลที่ต้องเขียน: /workspace/plans/roadcount-32a/app/INTEGRATION.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/roadcount-32a/app)
+เกณฑ์เสร็จ (ต้องตรวจได้): docker compose up -d --build แล้ว /api/health ตอบ 200 · สคริปต์ scripts/smoke.sh ตรวจ V1 V2-V5 V6-V16 ผ่านกับ BUG_MODE=0 และพบไม่ผ่าน ≥ 3 กติกาเมื่อ BUG_MODE=1 · INTEGRATION.md บันทึกผลทุกข้อและสิ่งที่แก้
+ไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):
+- /workspace/plans/roadcount-32a/app/web/src/lib/rules.ts (ผลของ B02: กติกาสถานะ R1–R4 + G7 + BUG_MODE)
+- /workspace/plans/roadcount-32a/app/web/src/lib/admission.ts (ผลของ B03: รับชุดงาน G1 G2 G3 G6 + API ส่งชุด)
+- /workspace/plans/roadcount-32a/app/web/src/lib/dispatcher.ts (ผลของ B04: Outbox + Dispatcher G4 G5 + API ทดสอบ)
+- /workspace/plans/roadcount-32a/app/mock-ai/server.js (ผลของ B05: mock-ai 2 ตัว + NGINX โหมดจำลอง)
+- /workspace/plans/roadcount-32a/app/web/src/app/results/page.tsx (ผลของ B06: หน้าเว็บหลัก + ล็อกอิน + สิทธิ์ + แก้ผล)
+- /workspace/plans/roadcount-32a/app/web/src/lib/report.ts (ผลของ B07: รายงานรายวัน CSV + /telemetry)
+บล็อกนี้เป็นบล็อกรวมระบบ/ทดสอบสุดท้าย (รันคนเดียว) แก้ไฟล์ของบล็อกอื่นได้เท่าที่จำเป็นเพื่อรวมและทดสอบ
+ห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้
+เมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่
+```
+</details>
+
+ผลของขั้นนี้: [`results/answers/B1-B3.md`](results/answers/B1-B3.md) · [`plan/`](plan/) · [`agent-team/`](agent-team/)

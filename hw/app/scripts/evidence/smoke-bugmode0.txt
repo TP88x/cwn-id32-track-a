@@ -1,0 +1,19 @@
+health 200 ใน 0 s · {"status":"ok"}
+PASS V1 (1.6s) health ok · login 4 บัญชี · รหัสผิดถูกปฏิเสธ · OK ใน 619 ms
+PASS V2 [R1] (0.7s) 6 จุดถูกครบ
+PASS V3 [R2] (0.7s) 4 จุดถูกครบ
+PASS V4 [R3] (0.7s) 3 จุดถูกครบ
+PASS V5 [R4] (0.7s) 4 จุดถูกครบ
+PASS V6 [G7] (0.7s) 5 จุดถูกครบ
+PASS V7 [G1,G2] (0.5s) 30/31/0 · 5MiB/5MiB+1 · ผิดชนิด ถูกครบ
+PASS V8 [G3] (0.2s) ด่วน 4/5 รับ · 6 ปฏิเสธ · data-urgent ถูก
+PASS V9 [G4] (1.7s) ลำดับ UUUUNUUUUNUUNNNNNNNN
+PASS V10 [G5] (1.6s) fail2 → OK attempts 3 · poison → ERROR attempts 3 · อื่นครบ
+PASS V11 [G6] (0.5s) 199/200 รับ · 201 → 429 Retry-After 60 · ด่วนยังรับ · pending 200
+PASS V12 (0.5s) สิทธิ์ · 9/10/11 ตัวอักษร · สถานะเดิม WARN ยังอยู่
+PASS V13 [G9,G10,G11] (9.8s) 69.9 แดง · 70.0/70.1 ไม่แดง · INVALID ไม่นับ · แก้ผลแล้วเปลี่ยน · CSV ตรง
+PASS V14 [G12] (0.5s) แยกหน่วยงาน · admin ส่ง/แก้ไม่ได้ · staff เข้า /telemetry ไม่ได้
+PASS V15 (2.0s) 30 รายการเสร็จใน 1.9 s · 172.19.0.3:8000=15 172.19.0.4:8000=15 · ล็อก 3 ที่อยู่
+PASS V16 (23.4s) หยุด mock-ai-1 แล้ว 20 รายการได้ OK ครบใน 2.5 s · telemetry 172.19.0.3:8000:down:0 172.19.0.4:8000:up:20
+SUMMARY pass=16 fail=0 failed_rules=- tag=hw-32a-2cab5t
+EXIT0=0

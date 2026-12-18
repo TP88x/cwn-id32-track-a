@@ -1,0 +1,3 @@
+# ai/eval · B11 · Python 3.11 on the rented machine · eval_quality.py and metrics.py use the standard library only
+# (http.client + ThreadPoolExecutor; no extra package is needed to run the quality run)
+pytest>=8          # only for test_eval.py (fake NGINX on 127.0.0.1; no GPU needed)

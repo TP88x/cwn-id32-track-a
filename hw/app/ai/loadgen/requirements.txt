@@ -1,0 +1,4 @@
+# ai/loadgen · B12 · loadgen.py / failover.py / summarize.py use the Python 3.11+ standard library only
+# (asyncio HTTP/1.1 client written in loadgen.py: one keep-alive connection per user, no retries).
+# Optional: a faster event loop for the 192/256-user levels; loadgen.py uses it automatically when installed.
+uvloop>=0.19 ; sys_platform != "win32"

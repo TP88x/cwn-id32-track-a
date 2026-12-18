@@ -1,0 +1,4 @@
+# smoke runs (prepare_data.py --limit / train.py --smoke) and local caches
+.smoke/
+__pycache__/
+*.pt

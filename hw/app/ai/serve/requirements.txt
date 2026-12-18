@@ -1,0 +1,8 @@
+# ai/serve · B10 · Python 3.11 on the rented GPU node (tested on the dev machine with Python 3.12 + CPU torch 2.16)
+# Install the CUDA build of torch first (same as ai/train), e.g.
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+ultralytics==8.4.247        # same version as ai/train -> same NMS / letterbox as on validation
+fastapi>=0.115,<1
+uvicorn>=0.30,<1            # plain uvicorn: one process = one inference thread (start.sh starts several)
+numpy>=1.26
+opencv-python>=4.9          # cv2.imdecode of the uploaded JPEG/PNG (same package ultralytics installs; do not mix with -headless)

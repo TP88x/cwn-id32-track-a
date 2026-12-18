@@ -1,0 +1,194 @@
+{
+ "name": "roadcount-32a",
+ "goal": "สร้างระบบ RoadCount (โจทย์ 1 · แทร็ก A · เลขผู้สอบ 32 · STUDENT_TAG=hw-32a-2cab5t · SEED=1980126940 · nonce 2cab5tp5zu17) ให้ครบตามเอกสารระยะ A ที่ /workspace/ref/a/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) ซึ่งเป็นแหล่งอ้างอิงหลัก · โจทย์กลาง /workspace/ref/hw/README.md และโจทย์ข้อ /workspace/ref/hw/problems/01_roadcount.md ชนะทุกอย่างถ้าขัดกัน · บทเรียนอ้างอิง (ดูแนวคิด) /workspace/ref/week03/02_VastAi_Application/ (lab1_yolo · lab6_microbatch_lb) · stack: Next.js 15 App Router + TypeScript + Node 20 + PostgreSQL 16 + docker compose (พอร์ตเว็บ 3430) · NGINX · mock-ai เป็น Node 20 · ฝั่ง GPU เป็น Python 3.11 (ultralytics · FastAPI) · โค้ดเว็บอยู่ที่ web/src/ · ห้ามแก้ไฟล์ใน /workspace/ref · ห้ามใส่ key/token จริงในไฟล์ใด · ทุกบรรทัดของล็อกมีช่อง tag = hw-32a-2cab5t",
+ "blocks": [
+  {
+   "id": "B01",
+   "title": "โครงโปรเจกต์ + docker compose + schema",
+   "size": "M",
+   "depends_on": [],
+   "skill": "yolo",
+   "difficulty": 2,
+   "output": "docker-compose.yml",
+   "done": "docker compose config -q ผ่าน · มี service web db nginx mock-ai-0 mock-ai-1 · cd web && npm install && npx tsc --noEmit ผ่าน",
+   "detail": "สร้าง docker-compose.yml (web พอร์ต 3430 · db postgres:16 · nginx · mock-ai-0 · mock-ai-1 ตาม DESIGN.md หัวข้อ 1 และ 14.1) · .env.example ตาม DESIGN.md หัวข้อ 14.1 · โครง Next.js 15 ใน web/ (package.json ที่มี dependency ครบสำหรับทุกบล็อก: next react react-dom pg bcryptjs jose zod vitest @types/* · tsconfig · next.config · Dockerfile) · web/src/lib/config.ts อ่าน env ทั้งหมดและมีฟังก์ชัน bugMode() · web/src/lib/db.ts (pool + query helper) · web/db/migrations/001_init.sql ตาม ER ใน DESIGN.md หัวข้อ 2 · migrate และ seed 4 บัญชีตอนเว็บเริ่ม (DESIGN.md หัวข้อ 14.2) · โฟลเดอร์ logs/ (มี .gitkeep) · ห้ามเขียนโค้ดกติกา หน้าเว็บ หรือ Dispatcher (เป็นของบล็อกอื่น) แต่วางไฟล์ว่างที่มี export ชื่อตาม DESIGN ไว้ได้",
+   "timeout": 2700
+  },
+  {
+   "id": "B02",
+   "title": "กติกาสถานะ R1–R4 + G7 + BUG_MODE",
+   "size": "M",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "review",
+   "worker": "yolo",
+   "difficulty": 3,
+   "output": "web/src/lib/rules.ts",
+   "done": "cd web && npx vitest run src/lib/rules.test.ts ผ่าน · ทดสอบครบทุกค่าขอบของ R1–R4 และ TC-PRI-1 ใน TEST-DATA.md เมื่อ BUG_MODE=0 · และเมื่อ BUG_MODE=1 ผิดตรงตาม BUGS-SECRET.md เพียง 2 จุดของ rules.ts",
+   "detail": "ฟังก์ชันเดียวคิดสถานะจาก answer {car,bus,truck} + ขนาดภาพจริง (ด้านสั้น) ตามโจทย์ข้อหัวข้อ 5 และ DESIGN.md หัวข้อ 7 · เทียบด้วยจำนวนเต็ม (H*100 > 40*T) · BUG_MODE อ่านผ่าน bugMode() ใน config.ts เท่านั้น · เขียน unit test ใน web/src/lib/rules.test.ts ด้วย vitest",
+   "timeout": 2700
+  },
+  {
+   "id": "B03",
+   "title": "รับชุดงาน G1 G2 G3 G6 + API ส่งชุด",
+   "size": "M",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "yolo",
+   "difficulty": 3,
+   "output": "web/src/lib/admission.ts",
+   "done": "cd web && npx vitest run src/lib/admission.test.ts ผ่าน: ขนาดชุด 0/30/31 · ไฟล์ 5 MB พอดีและเกิน 1 ไบต์ · magic bytes · ด่วน 5/6 · P+n 199/200/201 กับ Retry-After=60 · มี route POST /api/batches",
+   "detail": "ตรวจ G1 G2 G3 G6 ตาม DESIGN.md หัวข้อ 6.1 6.4 6.5 และ REQUIREMENTS.md · ปฏิเสธทั้งชุดเมื่อผิดข้อใด · Retry-After = max(60, ceil((P+n-200)/8)*60) · อ่านกว้าง/สูงจาก header ภาพเก็บลง DB · BUG-3 ตาม BUGS-SECRET.md ผ่าน bugMode() · บันทึกรายการเป็น QUEUED ใน transaction เดียว · route ที่ web/src/app/api/batches/route.ts",
+   "timeout": 2700
+  },
+  {
+   "id": "B04",
+   "title": "Outbox + Dispatcher G4 G5 + API ทดสอบ",
+   "size": "L",
+   "depends_on": [
+    "B01",
+    "B02"
+   ],
+   "skill": "review",
+   "worker": "yolo",
+   "difficulty": 4,
+   "output": "web/src/lib/dispatcher.ts",
+   "done": "cd web && npx vitest run src/lib/dispatcher.test.ts ผ่าน: ลำดับ 4:1 ตามตัวอย่าง V9 · ลองซ้ำรวม 3 ครั้งส่ง X-Attempt 1-3 · fail2 ได้ผลที่ครั้ง 3 · poison เป็น ERROR attempts=3 · timeout 60 s · มี route /api/test/reset และ /api/test/dispatcher",
+   "detail": "ทำตาม DESIGN.md หัวข้อ 5 (API contract ไป NGINX · header Authorization X-Item-Id X-Item-Name X-Attempt) และ 6.2 6.3 6.6 · หยิบด้วย FOR UPDATE SKIP LOCKED · data-seq ตั้งครั้งเดียวตอนหยิบครั้งแรก · reset ตั้ง next_seq=1 · เริ่มจาก web/src/instrumentation.ts · บันทึก upstream (X-Upstream) และ request_id (X-Request-Id) ต่อครั้งในตาราง attempts · เรียก rules.ts ของ B02 คิดสถานะ",
+   "timeout": 3600
+  },
+  {
+   "id": "B05",
+   "title": "mock-ai 2 ตัว + NGINX โหมดจำลอง",
+   "size": "M",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "cyolo",
+   "difficulty": 2,
+   "output": "mock-ai/server.js",
+   "done": "node mock-ai/server.js ตอบตาม API contract: ชื่อ c12_b1_t3_a.jpg ได้ 12/1/3 · ชื่ออื่นได้ c5_b0_t0 · poison ได้ 500 เสมอ · fail2 ได้ 500 เมื่อ X-Attempt<=2 · nginx/nginx.conf ผ่าน nginx -t และมี log_format ตาม README หัวข้อรูปแบบล็อก NGINX",
+   "detail": "mock ตาม DESIGN.md หัวข้อ 14.3 (ไม่มี state · หน่วง MOCK_DELAY_MS · กรอบ conf 0.9 · conf_threshold 0.25 · imgsz 640) · NGINX ตาม DESIGN.md หัวข้อ 11: least_conn · proxy_next_upstream error timeout non_idempotent · max_fails=1 fail_timeout=10s · ตรวจ API key · แนบ X-Upstream และ X-Request-Id · ล็อกลง /var/log/hw (mount เป็น ./logs)",
+   "timeout": 2700
+  },
+  {
+   "id": "B06",
+   "title": "หน้าเว็บหลัก + ล็อกอิน + สิทธิ์ + แก้ผล",
+   "size": "L",
+   "depends_on": [
+    "B01",
+    "B03"
+   ],
+   "skill": "yolo",
+   "difficulty": 3,
+   "output": "web/src/app/results/page.tsx",
+   "done": "ทุกหน้าและทุก data-testid ใน DESIGN.md หัวข้อ 14.4 มีครบ (ยกเว้นหน้า report และ telemetry) · ล็อกอิน 4 บัญชีได้ รหัสผิดเข้าไม่ได้ · G8 เหตุผล 9/10/11 ตัวอักษร · G12 ครบ · npx tsc --noEmit ผ่าน",
+   "detail": "หน้า /login /submit /results (กรอง ดูภาพพร้อมกรอบ เหตุผลของสถานะ) /review (แก้ผล G8 เก็บสถานะเดิม ผู้แก้ เวลา) · session cookie ด้วย jose · G12 ตาม REQUIREMENTS.md · data-testid และ data-* (data-seq data-attempts data-upstream data-urgent ฯลฯ) ตาม DESIGN.md หัวข้อ 14.4 ตรงทุกตัวอักษร · build-stamp · /api/health · นับตัวอักษรเป็น code point หลัง trim",
+   "timeout": 3600
+  },
+  {
+   "id": "B07",
+   "title": "รายงานรายวัน CSV + /telemetry",
+   "size": "M",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "yolo",
+   "difficulty": 2,
+   "output": "web/src/lib/report.ts",
+   "done": "cd web && npx vitest run src/lib/report.test.ts ผ่าน: ok_rate ปัดครึ่งขึ้น 1 ตำแหน่ง · NA เมื่อตัวหาร 0 · สีแดงเมื่อ < 70.0 ที่ 69.9/70.0/70.1 · CSV คอลัมน์ date,unit,total,ok,warn,alert,invalid,error,ok_rate · หน้า /report และ /telemetry มี data-testid ตาม DESIGN",
+   "detail": "ตาม DESIGN.md หัวข้อ 9 10 และ README กติกา G9 G10 G11 · ใช้สถานะหลังการแก้ผล · วันตามเวลา Asia/Bangkok · /telemetry แสดง upstream-row ต่อ upstream พร้อม data-count และจำที่อยู่ upstream ตั้งแต่เริ่ม (DNS ของ mock-ai-1 หายเมื่อ stop) · ผู้ดูแลระบบเท่านั้น",
+   "timeout": 2700
+  },
+  {
+   "id": "B08",
+   "title": "ตารางแปลง category 12 ชนิด → 3 คลาส",
+   "size": "S",
+   "depends_on": [],
+   "skill": "debate",
+   "difficulty": 3,
+   "output": "ai/train/class-map.json",
+   "done": "JSON ที่ map เลข category 1-12 ของ Francesco/vehicles-q0x2v ไป car=0 bus=1 truck=2 ตรงกับตารางในโจทย์ข้อหัวข้อ 2 ทุกเลข และระบุ category ที่ไม่ใช้ (ถ้ามี) พร้อมเหตุผล",
+   "detail": "ตอบเนื้อหาไฟล์ JSON ทั้งไฟล์ในคำตอบ · ตรวจเทียบชื่อ category ของ dataset จริงบน Hugging Face (features ของ objects.category) กับตารางของโจทย์ · ถ้าเลข 0 มีอยู่ใน dataset ให้ระบุว่าไม่นับ",
+   "timeout": 1200
+  },
+  {
+   "id": "B09",
+   "title": "เตรียมข้อมูล + สคริปต์เทรน YOLO11s",
+   "size": "L",
+   "depends_on": [
+    "B08"
+   ],
+   "skill": "yolo",
+   "difficulty": 4,
+   "output": "ai/train/train.py",
+   "done": "python ai/train/prepare_data.py --limit 8 และ python ai/train/train.py --smoke (CPU · 1 epoch · 8 ภาพ) รันจบ · เขียน split.json train-config.json train-log.csv val-log.csv curves.png model-card.json ตามรูปแบบใน README หัวข้อรูปแบบของไฟล์ผล",
+   "detail": "prepare_data.py: ดาวน์โหลด Francesco/vehicles-q0x2v ใช้เฉพาะ split train และ validation (ห้าม test) แปลงเป็น YOLO format ด้วย class-map จาก {{file:B08}} (ถ้า ai/train/class-map.json ยังไม่มี ให้อ่านจากไฟล์นั้น) · เขียน split.json และ DATA-CARD.md · train.py: yolo11s.pt fine-tune 3 คลาส seed=SEED ทุกไลบรารี · หยุดเองก่อน 55 นาที · callback เขียน train-log.csv ทุก step พร้อม ts_utc และ val-log.csv ทุก epoch · เลือก best.pt และ conf_threshold จาก validation · ใช้ GPU 0 หรือ DDP 2 ใบตาม flag · เขียนลง --out (ค่าเริ่มต้น ~/hw/results/train) · ดูแนวคิดจาก lab1_yolo",
+   "timeout": 3600
+  },
+  {
+   "id": "B10",
+   "title": "Serving FastAPI micro-batching + NGINX ฝั่ง GPU",
+   "size": "M",
+   "depends_on": [
+    "B05"
+   ],
+   "skill": "yolo",
+   "difficulty": 3,
+   "output": "ai/serve/server.py",
+   "done": "server.py รับ API contract เดียวกับ mock (POST /v1/detect) ตอบ raw ตาม schema แทร็ก A และ answer · micro-batching MAX_BATCH รอ MAX_WAIT_MS · start.sh เปิด 4 process ต่อ GPU พอร์ต 8101-8104 (CUDA_VISIBLE_DEVICES=0) และ 8201-8204 (=1) · ai/serve/nginx/nginx.conf nginx_c1.conf nginx_c2.conf ผ่าน nginx -t · ทดสอบบน CPU ด้วย yolo11s.pt ได้",
+   "detail": "ตาม README หัวข้อ 2 แทร็ก · การวัด Serving · schema ของ predictions.jsonl (raw มี boxes cls conf · conf_threshold · imgsz) · โหลด weights จาก env WEIGHTS · baseline ใช้ COCO 2/5/7 ตามโจทย์ข้อหัวข้อ 3 เลือกด้วยช่อง model · NGINX ฝั่ง GPU ใช้ log_format เดียวกับ nginx/nginx.conf ของ B05 · API key อยู่ในไฟล์ include ที่ไม่ commit · ดูแนวคิดจาก lab6_microbatch_lb",
+   "timeout": 2700
+  },
+  {
+   "id": "B11",
+   "title": "วัดคุณภาพบนชุดวัดผลลับ + validation",
+   "size": "M",
+   "depends_on": [
+    "B10"
+   ],
+   "skill": "yolo",
+   "difficulty": 3,
+   "output": "ai/eval/eval_quality.py",
+   "done": "eval_quality.py ส่งทุกรายการตาม ORDER ผ่าน NGINX ด้วย request_id ของตัวเอง เขียน predictions.jsonl / baseline_predictions.jsonl ตาม schema · metrics.py คำนวณ status_agreement และ wape ได้ตรงกับตัวอย่างคำนวณด้วยมือในโจทย์ข้อหัวข้อ 6 (50.0 · 7.5 · 0.0 · 9.1) · val_predictions.jsonl สำหรับ validation",
+   "detail": "ตาม README หัวข้อ การวัดคุณภาพบนชุดวัดผลลับ · ค่าที่ได้จาก nonce (ORDER) · schema ของ predictions.jsonl · answer คำนวณซ้ำจาก raw ได้ · ห้ามส่งภาพชุดวัดผลลับออกนอกเครื่องที่เช่า · เขียนลง ~/hw/results/quality",
+   "timeout": 2700
+  },
+  {
+   "id": "B12",
+   "title": "ยิงโหลด 3 แบบ + Failover + summary",
+   "size": "M",
+   "depends_on": [
+    "B10"
+   ],
+   "skill": "yolo",
+   "difficulty": 4,
+   "output": "ai/loadgen/loadgen.py",
+   "done": "loadgen.py ยิงตาม README หัวข้อ การวัด Serving ทั้ง 3 แบบ (ผู้ใช้ u ครั้ง j ใช้ ORDER[(u+j)%len]) เขียน loadgen_raw.jsonl ทุกคำขอ · summarize.py คำนวณ p95 throughput error ความจุ จาก loadgen_raw.jsonl ลง summary.json · failover.py บันทึก failover_timeline.json · ทดสอบกับ mock ผ่าน",
+   "detail": "ทุกคำขอมี request_id ที่ตรงกับ nginx_access.log 1:1 · บันทึกเวลาจบฝั่งผู้เรียกเพื่อเทียบ $msec (≤ 2.0 s) · เขียนลง ~/hw/results/serving",
+   "timeout": 2700
+  },
+  {
+   "id": "B13",
+   "title": "รวมระบบ + ทดสอบ V1–V17 แบบอัตโนมัติ",
+   "size": "L",
+   "depends_on": [
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07"
+   ],
+   "skill": "yolo",
+   "difficulty": 3,
+   "exclusive": true,
+   "output": "INTEGRATION.md",
+   "done": "docker compose up -d --build แล้ว /api/health ตอบ 200 · สคริปต์ scripts/smoke.sh ตรวจ V1 V2-V5 V6-V16 ผ่านกับ BUG_MODE=0 และพบไม่ผ่าน ≥ 3 กติกาเมื่อ BUG_MODE=1 · INTEGRATION.md บันทึกผลทุกข้อและสิ่งที่แก้",
+   "detail": "บล็อกรวม แก้ไฟล์ของบล็อกอื่นได้ · ใช้ docker ใน container (Docker-in-Docker) · ตรวจตาม README หัวข้อ ข้อกำหนดของเว็บเพื่อการตรวจ ข้อ 5 (V1–V17) · ทำให้ npx tsc --noEmit และ npx vitest run ผ่านทั้งหมด",
+   "timeout": 3600
+  }
+ ]
+}

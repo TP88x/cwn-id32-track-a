@@ -1,0 +1,25 @@
+health 200 ใน 0 s · {"status":"ok"}
+== V17: เปิดเว็บด้วย BUG_MODE=1 (ไม่ build ใหม่ · ค่าอ่านจาก process.env ตอนรัน)
+health 200 ใน 0 s · {"status":"ok"}
+BUG_MODE ใน container = 1
+PASS V1 (1.9s) health ok · login 4 บัญชี · รหัสผิดถูกปฏิเสธ · OK ใน 637 ms
+FAIL V2 [R1] (1.1s) c31_b0_t0.png: คาด ALERT ได้ WARN
+FAIL V3 [R2] (0.8s) c6_b4_t0.png: คาด OK ได้ WARN
+PASS V4 [R3] (0.8s) 3 จุดถูกครบ
+PASS V5 [R4] (0.8s) 4 จุดถูกครบ
+PASS V6 [G7] (0.7s) 5 จุดถูกครบ
+PASS V7 [G1,G2] (0.4s) 30/31/0 · 5MiB/5MiB+1 · ผิดชนิด ถูกครบ
+FAIL V8 [G3] (0.2s) ด่วน 6 → 201 (คาด 400); ชุดด่วน 6 ถูกบันทึก; แถว 17 (คาด 11)
+PASS V9 [G4] (1.8s) ลำดับ UUUUNUUUUNUUNNNNNNNN
+PASS V10 [G5] (1.3s) fail2 → OK attempts 3 · poison → ERROR attempts 3 · อื่นครบ
+PASS V11 [G6] (0.5s) 199/200 รับ · 201 → 429 Retry-After 60 · ด่วนยังรับ · pending 200
+PASS V12 (0.6s) สิทธิ์ · 9/10/11 ตัวอักษร · สถานะเดิม WARN ยังอยู่
+PASS V13 [G9,G10,G11] (10.1s) 69.9 แดง · 70.0/70.1 ไม่แดง · INVALID ไม่นับ · แก้ผลแล้วเปลี่ยน · CSV ตรง
+PASS V14 [G12] (0.5s) แยกหน่วยงาน · admin ส่ง/แก้ไม่ได้ · staff เข้า /telemetry ไม่ได้
+PASS V15 (2.0s) 30 รายการเสร็จใน 1.9 s · 172.19.0.3:8000=15 172.19.0.4:8000=15 · ล็อก 3 ที่อยู่
+SUMMARY pass=12 fail=3 failed_rules=R1,R2,G3 tag=hw-32a-2cab5t
+== คืนเว็บเป็น BUG_MODE=0
+health 200 ใน 0 s · {"status":"ok"}
+V17 กติกาที่ไม่ผ่าน (R1–R4 · G3–G6): G3,R1,R2 → 3 กติกา
+PASS V17 BUG_MODE=1 ไม่ผ่าน 3 กติกา (≥ 3)
+EXIT1=0
