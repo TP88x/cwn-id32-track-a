@@ -1,0 +1,14 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.mp4 binary
+*.gz binary
+*.zip binary
+*.pt binary
+
+# ไฟล์ผลที่คัดลอกจากเครื่องเช่าต้องมี sha256 ตรงกับ heartbeat ทุกไบต์ จึงห้ามแปลงบรรทัด
+hw/results/** -text
+evidence/** -text

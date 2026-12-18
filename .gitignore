@@ -1,0 +1,32 @@
+# ความลับ ห้าม commit ทุก branch (โจทย์หัก 10 คะแนน)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*storage-state*.json
+*storageState*.json
+_private/
+
+# ชุดวัดผลลับ: commit เฉพาะ hw/results/quality/manifest.csv ห้าม commit ไฟล์ input
+hidden_eval/
+
+# weights แนบใน Release hw-final เท่านั้น
+*.pt
+*.safetensors
+hw/results/train/weights/
+adapter/
+adapter.tar.gz
+
+# เครื่องมือ
+node_modules/
+.next/
+__pycache__/
+*.pyc
+.venv/
+test-results/
+playwright-report/
+
+# ระบบปฏิบัติการ
+.DS_Store
+Thumbs.db
