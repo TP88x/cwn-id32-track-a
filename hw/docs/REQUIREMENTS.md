@@ -32,7 +32,7 @@
 | FR-14 | ทุกหน้ามี `build-stamp` ท้ายหน้า: `STUDENT_TAG` · `AI_MODE` · รหัส commit แบบสั้น · เวลา UTC ของเซิร์ฟเวอร์ · โหมด GPU แสดง instance id ของเครื่องที่เช่า (Modal sandbox id) | — |
 | FR-15 | `GET /api/health` ตอบ 200 `{"status":"ok"}` เมื่อฐานข้อมูลพร้อม (migrate + seed เสร็จ) | — |
 | FR-16 | API ทดสอบ (เปิดเมื่อ `ENABLE_TEST_API=1` และมี header `X-Test-Key: hw-test-key`): `POST /api/test/reset` ล้างรายการ ผล การแก้ผล คงบัญชี ตั้ง Dispatcher ทำงาน ตั้ง `data-seq` กลับเป็น 0 · `POST /api/test/dispatcher` `{"paused": true|false}` | — |
-| FR-17 | โหมดจำลอง (`AI_MODE=mock`): `nginx` + `mock-ai-0` + `mock-ai-1` ใช้ API contract เดียวกับฝั่ง GPU · ผลมาจากชื่อไฟล์ `c<car>_b<bus>_t<truck>` (มีข้อความต่อท้ายได้ ชื่อแบบอื่น = `c5_b0_t0`) · `poison` → HTTP 500 ทุกครั้ง · `fail2` → HTTP 500 ใน 2 ครั้งแรกของรายการนั้น · หน่วงเวลา `MOCK_DELAY_MS` | G5 |
+| FR-17 | โหมดจำลอง (`AI_MODE=mock`): `nginx` + `mock-ai-0` + `mock-ai-1` ใช้ API contract เดียวกับฝั่ง GPU · ผลมาจากชื่อไฟล์ `c<car>_b<bus>_t<truck>` (มีข้อความต่อท้ายได้ ชื่อแบบอื่น = `c5_b0_t0`) · `poison` → HTTP 500 ทุกครั้ง · `fail2` → HTTP 500 ใน 2 ครั้งแรกของรายการนั้น (ตัดสินจาก header `X-Attempt`) · หน่วงเวลา `MOCK_DELAY_MS` | G5 |
 | FR-18 | โหมด GPU (`AI_MODE=gpu`): เว็บ ฐานข้อมูล และ Dispatcher อยู่บนเครื่องเรา เรียก NGINX บนเครื่องที่เช่าผ่าน `AI_BASE_URL` และ `AI_API_KEY` จาก `.env` | — |
 | FR-19 | `BUG_MODE=1` ทำให้กติกาผิดที่ค่าขอบ 3 ข้อตาม `BUGS-SECRET.md` · `BUG_MODE=0` ทำงานถูกทุกข้อ | — |
 | FR-20 | เทรน `yolo11s.pt` (Fine-tune 3 คลาส `car` · `bus` · `truck`) บน split `train` 2,634 ภาพ เลือก checkpoint และ `conf_threshold` 1 ค่าจาก split `validation` 458 ภาพเท่านั้น · แปลงเลข `category` 12 ชนิดเป็น 3 คลาสตาม `class-map.json` · ห้ามใช้ split `test` | — |

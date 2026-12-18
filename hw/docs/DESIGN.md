@@ -35,7 +35,7 @@ flowchart LR
 | Dispatcher | ใน process ของ `web` เริ่มจาก `instrumentation.ts` | หยิบรายการจาก Outbox ตาม G4 · เรียก NGINX · ลองซ้ำตาม G5 · บันทึกผล |
 | `db` | เครื่องเรา · `postgres:16` | บัญชี · รายการ · ผล · ประวัติการแก้ · เป็นคิวงาน (Outbox) |
 | `nginx` | เครื่องเรา (โหมดจำลอง) | `least_conn` + Passive Failover ไป `mock-ai-0` `mock-ai-1` · log รูปแบบ `hw` ที่ `hw/app/logs/nginx_access.log` |
-| `mock-ai-0` · `mock-ai-1` | เครื่องเรา (โหมดจำลอง) · Node 20 | ตอบตาม API contract เดียวกับฝั่ง GPU จากชื่อไฟล์ · นับครั้งของ `fail2` ร่วมกันในตาราง `mock.hits` ของ `db` (หัวข้อ 6.3) |
+| `mock-ai-0` · `mock-ai-1` | เครื่องเรา (โหมดจำลอง) · Node 20 | ตอบตาม API contract เดียวกับฝั่ง GPU จากชื่อไฟล์ · ตัดสิน `fail2` จาก header `X-Attempt` จึงไม่ต้องเก็บ state (หัวข้อ 6.3) |
 | NGINX (GPU) | เครื่องที่เช่า พอร์ต **8080** (พอร์ตเดียวที่เปิดออกนอกเครื่องผ่าน tunnel ของ Modal) | ตรวจ API key · `least_conn` · Passive Failover · แนบ `X-Upstream` และ `X-Request-Id` · log ที่ `~/hw/results/serving/` |
 | โมเดล | เครื่องที่เช่า · FastAPI + Micro-batching 4 process ต่อ GPU | GPU 0 พอร์ต `8101`–`8104` (`CUDA_VISIBLE_DEVICES=0`) · GPU 1 พอร์ต `8201`–`8204` (`CUDA_VISIBLE_DEVICES=1`) |
 | `recorder.py` | เครื่องที่เช่า · ห้ามแก้ (sha256 `954d3c36…4f3a`) | heartbeat + hash chain · push branch `evidence-live` |
@@ -131,7 +131,6 @@ erDiagram
 | `attempts` | 1 แถวต่อ 1 คำขอ HTTP · ใช้นับ `data-count` และ `data-state` ของ `/telemetry` |
 | `dispatcher_state` | แถวเดียว ใช้เป็นล็อกของการหยิบ เก็บตัวนับด่วนติดกัน และเลข `data-seq` ถัดไป |
 | `users` | seed 4 บัญชีเมื่อ `AI_MODE=mock` · รหัสผ่าน bcrypt |
-| `mock.hits` | ของ `mock-ai` เท่านั้น (schema แยก ไม่อยู่ในแผนภาพ) · `item_id text PK` · `n int` · ตัวนับครั้งของ `fail2` ที่ mock 2 ตัวใช้ร่วมกัน |
 
 ---
 
@@ -223,13 +222,15 @@ Authorization: Bearer <AI_API_KEY>
 Content-Type: application/json
 X-Item-Id: 3f2b9c1e-8d4a-4f6e-9b21-0c7d5a1e2f30
 X-Item-Name: c12_b1_t3.jpg
+X-Attempt: 1
 
 {"image_b64": "<base64 ของไฟล์ภาพเดิม>", "model": "trained"}
 ```
 
 | ช่อง | ความหมาย |
 |---|---|
-| `X-Item-Id` | id ของรายการ (uuid) · `mock-ai` ใช้นับครั้งของ `fail2` · ฝั่ง GPU ไม่ใช้ |
+| `X-Item-Id` | id ของรายการ (uuid) · ใช้ติดตามในล็อก · ฝั่ง GPU ไม่ใช้ |
+| `X-Attempt` | ครั้งที่ส่งของรายการนี้ (1–3) · `mock-ai` ใช้ตัดสิน `fail2` · ฝั่ง GPU ไม่ใช้ |
 | `X-Item-Name` | ชื่อไฟล์เดิม · `mock-ai` ใช้สร้างผล · ฝั่ง GPU ไม่ใช้ |
 | `image_b64` | ไฟล์ภาพเดิมเข้ารหัส base64 (ภาพ 5 MB ≈ 7 MB หลังเข้ารหัส จึงตั้ง `client_max_body_size 32m`) |
 | `model` | `trained` (เว็บใช้ค่านี้เสมอ) · `baseline` ใช้เฉพาะสคริปต์วัดคุณภาพ |
@@ -304,10 +305,10 @@ COMMIT;
 ### 6.3 ลองซ้ำ (G5)
 
 - worker ที่หยิบรายการเป็นผู้ลองซ้ำเองทันที (inline) ไม่คืนรายการเข้าคิว · ระหว่างครั้งรอ 200 ms
-- ทุกครั้ง: `attempts` += 1 · บันทึก 1 แถวใน `attempts` (upstream · request_id · http_status · error · t_send · t_recv)
+- ทุกครั้ง: `attempts` += 1 · ส่ง header `X-Attempt` = `attempts` · บันทึก 1 แถวใน `attempts` (upstream · request_id · http_status · error · t_send · t_recv)
 - สำเร็จ (HTTP 200 และแปลง JSON ได้) → คิด `answer` และสถานะ → `finished_at`
 - ไม่สำเร็จและ `attempts` < 3 → ลองใหม่ · `attempts` = 3 แล้วยังไม่สำเร็จ → `ERROR` ไม่มีครั้งที่ 4
-- **ตัวนับ `fail2` ต้องใช้ร่วมกัน:** `least_conn` ส่งแต่ละครั้งไป mock คนละตัวได้ ถ้า mock แต่ละตัวนับเอง ครั้งที่ 1 ไป `mock-ai-0` ครั้งที่ 2 ไป `mock-ai-1` ครั้งที่ 3 กลับ `mock-ai-0` (ตัวนับของมันเป็น 2) จะได้ 500 ครบ 3 ครั้งแล้วเป็น `ERROR` ผิด V10 · จึงนับใน `db` ครั้งเดียวต่อคำขอ: `INSERT INTO mock.hits (item_id, n) VALUES ($1, 1) ON CONFLICT (item_id) DO UPDATE SET n = mock.hits.n + 1 RETURNING n` · `n` ≤ 2 → 500 · `n` = 3 → ตอบปกติ · NGINX ไม่ส่ง 500 ต่อไป upstream อื่น (`proxy_next_upstream` ไม่มี `http_500`) คำขอหนึ่งจึงนับครั้งเดียว
+- **mock ตัดสิน `fail2` จาก `X-Attempt`:** `least_conn` ส่งแต่ละครั้งไป mock คนละตัวได้ ถ้า mock แต่ละตัวนับเอง ครั้งที่ 1 ไป `mock-ai-0` ครั้งที่ 2 ไป `mock-ai-1` ครั้งที่ 3 กลับ `mock-ai-0` (ตัวนับของมันเป็น 2) จะได้ 500 ครบ 3 ครั้งแล้วเป็น `ERROR` ผิด V10 · จึงให้ Dispatcher ส่งเลขครั้งมาใน header แทน: `X-Attempt` ≤ 2 → 500 · `X-Attempt` = 3 → ตอบปกติ · mock ไม่ต้องเก็บ state จึงได้ผลเหมือนกันไม่ว่าแต่ละครั้งไป mock ตัวใด · NGINX ไม่ส่ง 500 ต่อไป upstream อื่น (`proxy_next_upstream` ไม่มี `http_500`) 1 คำขอของ Dispatcher จึงเป็น 1 ครั้ง
 - web เริ่มใหม่ขณะมีรายการ `PROCESSING` → ตอนเริ่ม Dispatcher คืนรายการเหล่านั้นเป็น `QUEUED` โดยคง `seq` และ `attempts` · ถ้า `attempts` = 3 แล้วตั้งเป็น `ERROR`
 
 ### 6.4 เพดาน 429 (G6)
@@ -511,7 +512,7 @@ docker compose up -d --build
 - `mock-ai-0` และ `mock-ai-1` ใช้ API contract เดียวกับฝั่ง GPU (หัวข้อ 5) · ผลมาจากชื่อไฟล์ `c<car>_b<bus>_t<truck>` (เช่น `c12_b1_t3.jpg` = รถยนต์ 12 · รถบัส 1 · รถบรรทุก 3) · ชื่อไฟล์มีข้อความต่อท้ายได้ เช่น `c12_b1_t3_a.jpg` · ชื่อไฟล์แบบอื่น = `c5_b0_t0` · ใช้เวลา `MOCK_DELAY_MS` มิลลิวินาทีต่อรายการ
 - mock สร้างกรอบตามจำนวนในชื่อไฟล์ ทุกกรอบ `conf` = 0.9 และตอบ `conf_threshold` = 0.25 · `imgsz` = 640
 - ขนาดภาพของ R4 อ่านจากไฟล์ภาพจริงเสมอ ไม่อ่านจากชื่อไฟล์
-- ชื่อไฟล์มีคำว่า `poison` → ตอบ HTTP 500 ทุกครั้ง · มีคำว่า `fail2` → ตอบ HTTP 500 ใน 2 ครั้งแรกของรายการนั้น (นับตาม `X-Item-Id`) แล้วตอบปกติในครั้งที่ 3
+- ชื่อไฟล์มีคำว่า `poison` → ตอบ HTTP 500 ทุกครั้ง · มีคำว่า `fail2` → ตอบ HTTP 500 เมื่อ `X-Attempt` ≤ 2 แล้วตอบปกติในครั้งที่ 3
 - API ทดสอบ เปิดเมื่อ `ENABLE_TEST_API=1` และต้องมี header `X-Test-Key: hw-test-key`
 
 | API | ผล |

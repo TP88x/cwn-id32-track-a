@@ -164,7 +164,7 @@
 | TC-G5-6 | E2E | `docker compose stop mock-ai-0 mock-ai-1` → ส่ง `c5_b0_t0_down.jpg` → รอสถานะสุดท้าย → `docker compose start mock-ai-0 mock-ai-1` | NGINX ตอบ 502 ทุกครั้ง → `ERROR` · `data-attempts="3"` |
 | TC-G5-7 | E2E | `c5_b0_t0_poison_s319.jpg` ขนาด 640 × 319 | `ERROR` · `data-attempts="3"` (ตามการตัดสินใจใน `REQUIREMENTS.md` หัวข้อ 5: ภาพเล็กที่ประมวลผลไม่สำเร็จเป็น `ERROR` ไม่ใช่ `INVALID`) |
 
-- mock 2 ตัวนับครั้งของ `fail2` ร่วมกันในตาราง `mock.hits` (`DESIGN.md` หัวข้อ 6.3) TC-G5-2 จึงผ่านไม่ว่า NGINX ส่งแต่ละครั้งไป mock ตัวใด
+- mock ตัดสิน `fail2` จาก header `X-Attempt` ที่ Dispatcher ส่งมา (`DESIGN.md` หัวข้อ 6.3) TC-G5-2 จึงผ่านไม่ว่า NGINX ส่งแต่ละครั้งไป mock ตัวใด
 
 ### 2.6 G6 เพดาน 429 (V11)
 
