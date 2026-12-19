@@ -1,0 +1,24 @@
+{
+ "provider": "modal",
+ "label": "hw-32a-2cab5t",
+ "app_name": "hw-32a-2cab5t",
+ "sandbox_name": "hw-32a-2cab5t",
+ "sandbox_id": "sb-bIkhOaVcFanDv2s3TaMUmi",
+ "gpu_request": "L4:2",
+ "num_gpus": 2,
+ "gpus": [
+  "0, NVIDIA L4, 23034 MiB",
+  "1, NVIDIA L4, 23034 MiB"
+ ],
+ "created_utc": "2026-12-19T03:56:15Z",
+ "phase_start_utc": {
+  "train": "2026-12-19T04:03:15Z",
+  "eval": "2026-12-19T04:28:58Z",
+  "serve": "2026-12-19T04:32:46Z",
+  "load": "2026-12-19T04:36:55Z",
+  "failover": "2026-12-19T05:10:18Z",
+  "teardown": "2026-12-19T05:14:01Z"
+ },
+ "end_utc": "2026-12-19T05:15:05Z",
+ "note": "written just before the recorder is stopped and the sandbox is terminated"
+}
