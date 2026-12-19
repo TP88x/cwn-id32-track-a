@@ -1,0 +1,6 @@
+checked_utc: 2026-12-19T05:15:32Z
+provider: modal (workspace shared with another examinee; only our labels are relevant)
+query: modal.Sandbox.list() for app hw-32a-2cab5t and for the whole environment (running sandboxes only)
+running sandboxes in app hw-32a-2cab5t: 0
+running sandboxes in environment (all apps): 0
+sb-bIkhOaVcFanDv2s3TaMUmi present: no

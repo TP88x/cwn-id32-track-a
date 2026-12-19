@@ -1,0 +1,13 @@
+Object ID,Description,Environment,Interval Start,Resource,Cost
+ap-bPPEBLjrrxGimpZJ4Ql1TO,hw-32a-2cab5t,main,2026-12-19T03:00:00,Network Egress,0.00002285
+ap-bPPEBLjrrxGimpZJ4Ql1TO,hw-32a-2cab5t,main,2026-12-19T03:00:00,L4,0.09126675
+ap-bPPEBLjrrxGimpZJ4Ql1TO,hw-32a-2cab5t,main,2026-12-19T03:00:00,Memory,0.02368002
+ap-bPPEBLjrrxGimpZJ4Ql1TO,hw-32a-2cab5t,main,2026-12-19T03:00:00,CPU,0.03500203
+ap-bPPEBLjrrxGimpZJ4Ql1TO,hw-32a-2cab5t,main,2026-12-19T04:00:00,Network Egress,0.00033329
+ap-bPPEBLjrrxGimpZJ4Ql1TO,hw-32a-2cab5t,main,2026-12-19T04:00:00,L4,1.48000389
+ap-bPPEBLjrrxGimpZJ4Ql1TO,hw-32a-2cab5t,main,2026-12-19T04:00:00,Memory,0.38400101
+ap-bPPEBLjrrxGimpZJ4Ql1TO,hw-32a-2cab5t,main,2026-12-19T04:00:00,CPU,0.56958447
+ap-bPPEBLjrrxGimpZJ4Ql1TO,hw-32a-2cab5t,main,2026-12-19T05:00:00,Network Egress,0.00017592
+ap-bPPEBLjrrxGimpZJ4Ql1TO,hw-32a-2cab5t,main,2026-12-19T05:00:00,L4,0.37904475
+ap-bPPEBLjrrxGimpZJ4Ql1TO,hw-32a-2cab5t,main,2026-12-19T05:00:00,Memory,0.09834675
+ap-bPPEBLjrrxGimpZJ4Ql1TO,hw-32a-2cab5t,main,2026-12-19T05:00:00,CPU,0.14581227
