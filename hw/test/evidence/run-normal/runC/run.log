@@ -1,0 +1,8 @@
+npm notice run app@1.0.0 npx
+npm notice run 'playwright' test -c test/e2e/playwright.config.ts --output=test/evidence/run-normal/runC/pw --reporter=list -g TC-STAMP-1
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › test/e2e/system.spec.ts:55:1 › TC-STAMP-1 build-stamp ทุกหน้า (12.8s)
+
+  1 passed (18.3s)

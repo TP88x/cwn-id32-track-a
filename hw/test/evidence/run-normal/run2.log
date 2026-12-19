@@ -1,0 +1,182 @@
+npm notice run app@1.0.0 npx
+npm notice run 'playwright' test -c test/e2e/playwright.config.ts system.spec.ts --output=test/evidence/run-normal/pw-2 --reporter=list
+
+Running 9 tests using 1 worker
+
+  ✓  1 [chromium] › test/e2e/system.spec.ts:23:1 › TC-SMOKE-1 รายการปกติได้ OK (5.5s)
+  ✓  2 [chromium] › test/e2e/system.spec.ts:44:1 › TC-HEALTH-1 /api/health (3.5s)
+  ✘  3 [chromium] › test/e2e/system.spec.ts:55:1 › TC-STAMP-1 build-stamp ทุกหน้า (10.7s)
+  ✓  4 [chromium] › test/e2e/system.spec.ts:95:1 › TC-DISP-1 API หยุด/เปิด Dispatcher (12.1s)
+  ✓  5 [chromium] › test/e2e/system.spec.ts:125:1 › TC-RESET-1 reset และการป้องกัน key (14.1s)
+FLT-1 UI note: ตัวกรอง results-filter → 1 แถว
+  ✓  6 [chromium] › test/e2e/system.spec.ts:184:1 › TC-FLT-1 ตัวกรองสถานะ (Should) (8.1s)
+  ✘  7 [chromium] › test/e2e/system.spec.ts:235:1 › TC-IMG-1 ภาพต้นฉบับและเหตุผล (Could) (3.2m)
+  ✓  8 [chromium] › test/e2e/system.spec.ts:277:1 › TC-RES-1 /results ไม่แบ่งหน้า 301 แถว (26.3s)
+  ✓  9 [chromium] › test/e2e/system.spec.ts:327:1 › TC-RES-2 /results อัปเดตเองระหว่างประมวลผล (10.7s)
+
+
+  1) [chromium] › test/e2e/system.spec.ts:55:1 › TC-STAMP-1 build-stamp ทุกหน้า ────────────────────
+
+    Error: /login (ก่อนล็อกอิน): hw-32a-2cab5t · mock · dev · 2026-12-19T04:20:00.546Z
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      77 |     const ok = hasTag && hasMock && hasSha && skewOk;
+      78 |     lines.push(S(label, 'tag+mock+sha+เวลา≤120s', `${t.slice(0, 70)} (${skew})`, ok));
+    > 79 |     expect.soft(ok, `${label}: ${t}`).toBe(true);
+         |                                       ^
+      80 |   };
+      81 |   await page.goto('/login');
+      82 |   await check('/login (ก่อนล็อกอิน)');
+        at check (/workspace/plans/test-32a/app/test/e2e/system.spec.ts:79:39)
+        at /workspace/plans/test-32a/app/test/e2e/system.spec.ts:82:3
+
+    Error: staff1 /submit: hw-32a-2cab5t · mock · dev · 2026-12-19T04:20:01.126Z
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      77 |     const ok = hasTag && hasMock && hasSha && skewOk;
+      78 |     lines.push(S(label, 'tag+mock+sha+เวลา≤120s', `${t.slice(0, 70)} (${skew})`, ok));
+    > 79 |     expect.soft(ok, `${label}: ${t}`).toBe(true);
+         |                                       ^
+      80 |   };
+      81 |   await page.goto('/login');
+      82 |   await check('/login (ก่อนล็อกอิน)');
+        at check (/workspace/plans/test-32a/app/test/e2e/system.spec.ts:79:39)
+        at /workspace/plans/test-32a/app/test/e2e/system.spec.ts:87:7
+
+    Error: staff1 /results: hw-32a-2cab5t · mock · dev · 2026-12-19T04:20:01.831Z
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      77 |     const ok = hasTag && hasMock && hasSha && skewOk;
+      78 |     lines.push(S(label, 'tag+mock+sha+เวลา≤120s', `${t.slice(0, 70)} (${skew})`, ok));
+    > 79 |     expect.soft(ok, `${label}: ${t}`).toBe(true);
+         |                                       ^
+      80 |   };
+      81 |   await page.goto('/login');
+      82 |   await check('/login (ก่อนล็อกอิน)');
+        at check (/workspace/plans/test-32a/app/test/e2e/system.spec.ts:79:39)
+        at /workspace/plans/test-32a/app/test/e2e/system.spec.ts:87:7
+
+    Error: reviewer1 /results: hw-32a-2cab5t · mock · dev · 2026-12-19T04:20:02.975Z
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      77 |     const ok = hasTag && hasMock && hasSha && skewOk;
+      78 |     lines.push(S(label, 'tag+mock+sha+เวลา≤120s', `${t.slice(0, 70)} (${skew})`, ok));
+    > 79 |     expect.soft(ok, `${label}: ${t}`).toBe(true);
+         |                                       ^
+      80 |   };
+      81 |   await page.goto('/login');
+      82 |   await check('/login (ก่อนล็อกอิน)');
+        at check (/workspace/plans/test-32a/app/test/e2e/system.spec.ts:79:39)
+        at /workspace/plans/test-32a/app/test/e2e/system.spec.ts:87:7
+
+    Error: reviewer1 /report: hw-32a-2cab5t · mock · dev · 2026-12-19T04:20:03.756Z
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      77 |     const ok = hasTag && hasMock && hasSha && skewOk;
+      78 |     lines.push(S(label, 'tag+mock+sha+เวลา≤120s', `${t.slice(0, 70)} (${skew})`, ok));
+    > 79 |     expect.soft(ok, `${label}: ${t}`).toBe(true);
+         |                                       ^
+      80 |   };
+      81 |   await page.goto('/login');
+      82 |   await check('/login (ก่อนล็อกอิน)');
+        at check (/workspace/plans/test-32a/app/test/e2e/system.spec.ts:79:39)
+        at /workspace/plans/test-32a/app/test/e2e/system.spec.ts:87:7
+
+    Error: admin1 /telemetry: hw-32a-2cab5t · mock · dev · 2026-12-19T04:20:04.890Z
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      77 |     const ok = hasTag && hasMock && hasSha && skewOk;
+      78 |     lines.push(S(label, 'tag+mock+sha+เวลา≤120s', `${t.slice(0, 70)} (${skew})`, ok));
+    > 79 |     expect.soft(ok, `${label}: ${t}`).toBe(true);
+         |                                       ^
+      80 |   };
+      81 |   await page.goto('/login');
+      82 |   await check('/login (ก่อนล็อกอิน)');
+        at check (/workspace/plans/test-32a/app/test/e2e/system.spec.ts:79:39)
+        at /workspace/plans/test-32a/app/test/e2e/system.spec.ts:87:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test/evidence/run-normal/pw-2/system-TC-STAMP-1-build-stamp-ทุกหน้า-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test/evidence/run-normal/pw-2/system-TC-STAMP-1-build-stamp-ทุกหน้า-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test/evidence/run-normal/pw-2/system-TC-STAMP-1-build-stamp-ทุกหน้า-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test/evidence/run-normal/pw-2/system-TC-STAMP-1-build-stamp-ทุกหน้า-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test/evidence/run-normal/pw-2/system-TC-STAMP-1-build-stamp-ทุกหน้า-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › test/e2e/system.spec.ts:235:1 › TC-IMG-1 ภาพต้นฉบับและเหตุผล (Could) ─────────────
+
+    Test timeout of 180000ms exceeded.
+
+    Error: page.setContent: Target page, context or browser has been closed
+    Call log:
+      - setting frame content, waiting until "load"
+
+
+       at helpers.ts:304
+
+      302 |     })
+      303 |     .join('');
+    > 304 |   await page.setContent(
+          |              ^
+      305 |     `<html><body style="font-family:sans-serif;padding:24px"><h2>${esc(title)}</h2>
+      306 |      <table border="1" cellpadding="8" style="border-collapse:collapse;font-size:20px">
+      307 |      <tr><th>check</th><th>expected</th><th>actual</th><th>result</th></tr>${rows}</table>
+        at showSummary (/workspace/plans/test-32a/app/test/e2e/helpers.ts:304:14)
+        at /workspace/plans/test-32a/app/test/e2e/system.spec.ts:261:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test/evidence/run-normal/pw-2/system-TC-IMG-1-ภาพต้นฉบับและเหตุผล-Could--chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test/evidence/run-normal/pw-2/system-TC-IMG-1-ภาพต้นฉบับและเหตุผล-Could--chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test/evidence/run-normal/pw-2/system-TC-IMG-1-ภาพต้นฉบับและเหตุผล-Could--chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test/evidence/run-normal/pw-2/system-TC-IMG-1-ภาพต้นฉบับและเหตุผล-Could--chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test/evidence/run-normal/pw-2/system-TC-IMG-1-ภาพต้นฉบับและเหตุผล-Could--chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [chromium] › test/e2e/system.spec.ts:55:1 › TC-STAMP-1 build-stamp ทุกหน้า ─────────────────────
+    [chromium] › test/e2e/system.spec.ts:235:1 › TC-IMG-1 ภาพต้นฉบับและเหตุผล (Could) ──────────────
+  7 passed (5.1m)

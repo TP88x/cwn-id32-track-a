@@ -1,0 +1,545 @@
+{
+ "run_id": "test-32a-20261219-014153",
+ "mode": "run",
+ "goal": "ระยะ D · Verification ของ RoadCount (STUDENT_TAG hw-32a-2cab5t) ตาม README หัวข้อ ระยะ D (D1–D5) และเกณฑ์คะแนน D1–D5b ที่ /workspace/ref/hw/README.md · ไฟล์โจทย์ /workspace/ref/hw/problems/01_roadcount.md (หัวข้อ 9 = Test Case ขั้นต่ำ) · ข้อกำหนดของเว็บเพื่อการตรวจอยู่ใน README หัวข้อ ข้อกำหนดของเว็บเพื่อการตรวจ (บัญชี staff1 staff2 reviewer1 admin1 รหัส Hw-test-pass · API ทดสอบ X-Test-Key: hw-test-key · data-testid) · Requirement ที่ใช้อ้างอิง: app/ref-docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA) เท่านั้น · **ทดสอบแบบ black-box**: ห้ามเปิดหรืออ่านไฟล์ใดใน /workspace/plans/roadcount-32a/app (โค้ดเว็บ · scripts · INTEGRATION.md) ยกเว้น logs/nginx_access.log · ห้ามอ่านไฟล์ชื่อ BUGS-SECRET*, PROMPTS.md, โฟลเดอร์ plan/ agent-team/ results/answers/ และ /workspace/ref/a /workspace/ref/b ทั้งโฟลเดอร์ · เว็บโหมดจำลองเปิดด้วย tools/stack.sh up ที่ http://127.0.0.1:3431 (เปิดแล้วตอนเริ่ม run · ถ้า /api/health ไม่ตอบให้สั่ง tools/stack.sh up) · ข้อมูลเข้า: ไฟล์ภาพ (`submit-files`) · ผลของ mock มาจากชื่อไฟล์ เช่น `c12_b1_t3_a.jpg` และขนาดภาพ (R4 ด้านสั้น) ตามหัวข้อ รูปแบบจำลอง ในไฟล์โจทย์และ TEST-DATA.md · สร้างภาพทดสอบด้วย Pillow หรือ ffmpeg ใน test/e2e/fixtures/ · สำรวจด้วย playwright-cli (-s=<ชื่อ session ของตัวเอง> 1 session ต่อ 1 charter) · Playwright Test (TypeScript) ติดตั้งแล้วใน app/node_modules (npx playwright test) · ffmpeg มีใน PATH · ทุก Test Case มีรหัส TC-… และ GIF ที่ evidence/gif/TC-<รหัส>.gif (GIF 10 fps กว้าง 960 px ยาว ≤ 20 วินาที ≤ 3 MB ต่อไฟล์ · รวมทุกไฟล์ ≤ 80 MB) · ข้อความในเอกสารเป็นภาษาไทย รหัส/โค้ดเป็นอังกฤษ",
+ "created": "2026-12-19T01:41:53+07:00",
+ "done": true,
+ "options": {
+  "per_account": 3,
+  "max_total": 8,
+  "timeout": 900,
+  "threshold": 80,
+  "gate_timeout": 1800,
+  "worker_budget": {},
+  "simulate_limit": []
+ },
+ "nodes": {
+  "T01": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "T01",
+    "depends_on": [],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/test-32a/app",
+    "timeout": 1200,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D · Verification ของ RoadCount (STUDENT_TAG hw-32a-2cab5t) ตาม README หัวข้อ ระยะ D (D1–D5) และเกณฑ์คะแนน D1–D5b ที่ /workspace/ref/hw/README.md · ไฟล์โจทย์ /workspace/ref/hw/problems/01_roadcount.md (หัวข้อ 9 = Test Case ขั้นต่ำ) · ข้อกำหนดของเว็บเพื่อการตรวจอยู่ใน README หัวข้อ ข้อกำหนดของเว็บเพื่อการตรวจ (บัญชี staff1 staff2 reviewer1 admin1 รหัส Hw-test-pass · API ทดสอบ X-Test-Key: hw-test-key · data-testid) · Requirement ที่ใช้อ้างอิง: app/ref-docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA) เท่านั้น · **ทดสอบแบบ black-box**: ห้ามเปิดหรืออ่านไฟล์ใดใน /workspace/plans/roadcount-32a/app (โค้ดเว็บ · scripts · INTEGRATION.md) ยกเว้น logs/nginx_access.log · ห้ามอ่านไฟล์ชื่อ BUGS-SECRET*, PROMPTS.md, โฟลเดอร์ plan/ agent-team/ results/answers/ และ /workspace/ref/a /workspace/ref/b ทั้งโฟลเดอร์ · เว็บโหมดจำลองเปิดด้วย tools/stack.sh up ที่ http://127.0.0.1:3431 (เปิดแล้วตอนเริ่ม run · ถ้า /api/health ไม่ตอบให้สั่ง tools/stack.sh up) · ข้อมูลเข้า: ไฟล์ภาพ (`submit-files`) · ผลของ mock มาจากชื่อไฟล์ เช่น `c12_b1_t3_a.jpg` และขนาดภาพ (R4 ด้านสั้น) ตามหัวข้อ รูปแบบจำลอง ในไฟล์โจทย์และ TEST-DATA.md · สร้างภาพทดสอบด้วย Pillow หรือ ffmpeg ใน test/e2e/fixtures/ · สำรวจด้วย playwright-cli (-s=<ชื่อ session ของตัวเอง> 1 session ต่อ 1 charter) · Playwright Test (TypeScript) ติดตั้งแล้วใน app/node_modules (npx playwright test) · ffmpeg มีใน PATH · ทุก Test Case มีรหัส TC-… และ GIF ที่ evidence/gif/TC-<รหัส>.gif (GIF 10 fps กว้าง 960 px ยาว ≤ 20 วินาที ≤ 3 MB ต่อไฟล์ · รวมทุกไฟล์ ≤ 80 MB) · ข้อความในเอกสารเป็นภาษาไทย รหัส/โค้ดเป็นอังกฤษ\nคุณรับผิดชอบบล็อก T01 (1 ใน 12 บล็อก): Test Charter ≥ 4 ใบ\nรายละเอียดงาน: อ่าน app/ref-docs/ และเดินดูเว็บ 1 รอบด้วย playwright-cli -s=t01 · แบ่ง charter ให้ T02 ทำใบที่ 1–3 และ T03 ทำใบที่ 4 เป็นต้นไป (เขียนไว้ในไฟล์)\nไฟล์ผลที่ต้องเขียน: /workspace/plans/test-32a/app/test/CHARTERS.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/test-32a/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): CHARTERS.md มี ≥ 5 charter รูปแบบ 'สำรวจ… ด้วย… เพื่อหา…' · ทุก BR (R1–R4 · G1–G12) อยู่ใน charter อย่างน้อย 1 ใบ · แต่ละใบระบุบัญชีทดสอบ ชื่อ session playwright-cli และ BR ที่รับผิดชอบ\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ test/CHARTERS.md · ไฟล์ชั่วคราวใช้ /tmp/t01/\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "yolo1",
+   "started": "2026-12-19T01:42:00+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียน `/workspace/plans/test-32a/app/test/CHARTERS.md` แล้ว: มี 8 charter (C1–C3 ให้ T02, C4–C8 ให้ T03) และผ่านเกณฑ์เสร็จครบ ทุก BR (R1–R4, G1–G12) อยู่ในอย่างน้อย 1 ใบ และแต่ละใบระบุบัญชี session `-s=` และ BR ไว้",
+   "error": "",
+   "out": "/workspace/.agent-team/test-32a-20261219-014153/out/T01.md",
+   "ended": "2026-12-19T01:42:51+07:00",
+   "duration_s": 51.4,
+   "review": null
+  },
+  "T02": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "T02",
+    "depends_on": [
+     "T01"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/test-32a/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D · Verification ของ RoadCount (STUDENT_TAG hw-32a-2cab5t) ตาม README หัวข้อ ระยะ D (D1–D5) และเกณฑ์คะแนน D1–D5b ที่ /workspace/ref/hw/README.md · ไฟล์โจทย์ /workspace/ref/hw/problems/01_roadcount.md (หัวข้อ 9 = Test Case ขั้นต่ำ) · ข้อกำหนดของเว็บเพื่อการตรวจอยู่ใน README หัวข้อ ข้อกำหนดของเว็บเพื่อการตรวจ (บัญชี staff1 staff2 reviewer1 admin1 รหัส Hw-test-pass · API ทดสอบ X-Test-Key: hw-test-key · data-testid) · Requirement ที่ใช้อ้างอิง: app/ref-docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA) เท่านั้น · **ทดสอบแบบ black-box**: ห้ามเปิดหรืออ่านไฟล์ใดใน /workspace/plans/roadcount-32a/app (โค้ดเว็บ · scripts · INTEGRATION.md) ยกเว้น logs/nginx_access.log · ห้ามอ่านไฟล์ชื่อ BUGS-SECRET*, PROMPTS.md, โฟลเดอร์ plan/ agent-team/ results/answers/ และ /workspace/ref/a /workspace/ref/b ทั้งโฟลเดอร์ · เว็บโหมดจำลองเปิดด้วย tools/stack.sh up ที่ http://127.0.0.1:3431 (เปิดแล้วตอนเริ่ม run · ถ้า /api/health ไม่ตอบให้สั่ง tools/stack.sh up) · ข้อมูลเข้า: ไฟล์ภาพ (`submit-files`) · ผลของ mock มาจากชื่อไฟล์ เช่น `c12_b1_t3_a.jpg` และขนาดภาพ (R4 ด้านสั้น) ตามหัวข้อ รูปแบบจำลอง ในไฟล์โจทย์และ TEST-DATA.md · สร้างภาพทดสอบด้วย Pillow หรือ ffmpeg ใน test/e2e/fixtures/ · สำรวจด้วย playwright-cli (-s=<ชื่อ session ของตัวเอง> 1 session ต่อ 1 charter) · Playwright Test (TypeScript) ติดตั้งแล้วใน app/node_modules (npx playwright test) · ffmpeg มีใน PATH · ทุก Test Case มีรหัส TC-… และ GIF ที่ evidence/gif/TC-<รหัส>.gif (GIF 10 fps กว้าง 960 px ยาว ≤ 20 วินาที ≤ 3 MB ต่อไฟล์ · รวมทุกไฟล์ ≤ 80 MB) · ข้อความในเอกสารเป็นภาษาไทย รหัส/โค้ดเป็นอังกฤษ\nคุณรับผิดชอบบล็อก T02 (1 ใน 12 บล็อก): สำรวจ charter ชุดที่ 1\nรายละเอียดงาน: ใช้ playwright-cli session ของ charter นั้น · เรียก POST /api/test/reset ได้เฉพาะตอนเริ่ม (ประสานกับ T03 ผ่าน board ก่อน reset เพราะใช้เว็บเดียวกัน) · ใช้ข้อมูลที่ชื่อขึ้นต้นด้วย t02_ เพื่อแยกจาก T03\nไฟล์ผลที่ต้องเขียน: /workspace/plans/test-32a/app/test/exploration/part1.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/test-32a/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ทุก charter ของชุดนี้มีรายการที่ลอง โดยเขียน 'ผลที่คาด' (จาก Requirement) ก่อน 'ผลที่พบ' · ทำเครื่องหมาย ✅ ⚠️ ❌ · มีภาพหน้าจอใน test/exploration/img/\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/test-32a/app/test/CHARTERS.md (ผลของ T01: Test Charter ≥ 4 ใบ)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ test/exploration/part1.md · test/exploration/img/t02_* · ไฟล์ชั่วคราวใช้ /tmp/t02/\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "T01"
+   ],
+   "planned": "yolo2",
+   "started": "2026-12-19T01:42:52+07:00",
+   "account": "yolo2",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียนไฟล์ `/workspace/plans/test-32a/app/test/exploration/part1.md` แล้ว ครอบคลุม C1, C2 และ C3 รวม 65 รายการ แต่ละรายการมี \"ผลที่คาด\" ก่อน \"ผลที่พบ\" ผลคือ ✅ 64, ⚠️ 1, ❌ 0 (⚠️ คือข้อ 1.21 ที่ Requirement ไม่กำหนดว่าตรวจข้อใดก่อน) ภาพหน้าจออยู่ที่ `test/exploration/img/t02_*.png` (34 ไฟล์) ผ่านเกณฑ์เสร็จ\n\nไม่ได้เรียก reset เพราะ T03 ใช้เว็บเดียวกัน ผมหยุด Dispatcher ชั่วคราวเฉพาะช่วงทดสอบ C2 แล้วเปิดคืนแล้ว",
+   "error": "",
+   "out": "/workspace/.agent-team/test-32a-20261219-014153/out/T02.md",
+   "ended": "2026-12-19T01:50:52+07:00",
+   "duration_s": 480.0,
+   "review": null
+  },
+  "T03": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "T03",
+    "depends_on": [
+     "T01"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/test-32a/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D · Verification ของ RoadCount (STUDENT_TAG hw-32a-2cab5t) ตาม README หัวข้อ ระยะ D (D1–D5) และเกณฑ์คะแนน D1–D5b ที่ /workspace/ref/hw/README.md · ไฟล์โจทย์ /workspace/ref/hw/problems/01_roadcount.md (หัวข้อ 9 = Test Case ขั้นต่ำ) · ข้อกำหนดของเว็บเพื่อการตรวจอยู่ใน README หัวข้อ ข้อกำหนดของเว็บเพื่อการตรวจ (บัญชี staff1 staff2 reviewer1 admin1 รหัส Hw-test-pass · API ทดสอบ X-Test-Key: hw-test-key · data-testid) · Requirement ที่ใช้อ้างอิง: app/ref-docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA) เท่านั้น · **ทดสอบแบบ black-box**: ห้ามเปิดหรืออ่านไฟล์ใดใน /workspace/plans/roadcount-32a/app (โค้ดเว็บ · scripts · INTEGRATION.md) ยกเว้น logs/nginx_access.log · ห้ามอ่านไฟล์ชื่อ BUGS-SECRET*, PROMPTS.md, โฟลเดอร์ plan/ agent-team/ results/answers/ และ /workspace/ref/a /workspace/ref/b ทั้งโฟลเดอร์ · เว็บโหมดจำลองเปิดด้วย tools/stack.sh up ที่ http://127.0.0.1:3431 (เปิดแล้วตอนเริ่ม run · ถ้า /api/health ไม่ตอบให้สั่ง tools/stack.sh up) · ข้อมูลเข้า: ไฟล์ภาพ (`submit-files`) · ผลของ mock มาจากชื่อไฟล์ เช่น `c12_b1_t3_a.jpg` และขนาดภาพ (R4 ด้านสั้น) ตามหัวข้อ รูปแบบจำลอง ในไฟล์โจทย์และ TEST-DATA.md · สร้างภาพทดสอบด้วย Pillow หรือ ffmpeg ใน test/e2e/fixtures/ · สำรวจด้วย playwright-cli (-s=<ชื่อ session ของตัวเอง> 1 session ต่อ 1 charter) · Playwright Test (TypeScript) ติดตั้งแล้วใน app/node_modules (npx playwright test) · ffmpeg มีใน PATH · ทุก Test Case มีรหัส TC-… และ GIF ที่ evidence/gif/TC-<รหัส>.gif (GIF 10 fps กว้าง 960 px ยาว ≤ 20 วินาที ≤ 3 MB ต่อไฟล์ · รวมทุกไฟล์ ≤ 80 MB) · ข้อความในเอกสารเป็นภาษาไทย รหัส/โค้ดเป็นอังกฤษ\nคุณรับผิดชอบบล็อก T03 (1 ใน 12 บล็อก): สำรวจ charter ชุดที่ 2\nรายละเอียดงาน: เหมือน T02 แต่ใช้ข้อมูลที่ชื่อขึ้นต้นด้วย t03_ · ห้าม reset ขณะ T02 ทำงาน (ดู board)\nไฟล์ผลที่ต้องเขียน: /workspace/plans/test-32a/app/test/exploration/part2.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/test-32a/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ทุก charter ของชุดนี้มีรายการที่ลอง โดยเขียน 'ผลที่คาด' ก่อน 'ผลที่พบ' · ✅ ⚠️ ❌ · ภาพใน test/exploration/img/\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/test-32a/app/test/CHARTERS.md (ผลของ T01: Test Charter ≥ 4 ใบ)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ test/exploration/part2.md · test/exploration/img/t03_* · ไฟล์ชั่วคราวใช้ /tmp/t03/\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "T01"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-19T01:42:52+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียน `/workspace/plans/test-32a/app/test/exploration/part2.md` ครบ C4–C8 โดยทุกข้อเขียนผลที่คาดก่อนผลที่พบ และมีภาพ 12 ไฟล์ใน `test/exploration/img/t03_*` ผ่านเกณฑ์เสร็จ ไม่พบ ❌ มี ⚠️ 4 ข้อ ได้แก่ ชื่อไฟล์ต้องขึ้นต้น `c…` · แก้ผลรายการ ERROR ได้ ซึ่งสเปกไม่ชัด · ตัดวันเที่ยงคืนและหยุด mock ทดสอบแบบ black-box ไม่ได้ · reviewer ที่เปิด `/submit` ถูกพากลับ `/login`",
+   "error": "",
+   "out": "/workspace/.agent-team/test-32a-20261219-014153/out/T03.md",
+   "ended": "2026-12-19T01:49:43+07:00",
+   "duration_s": 410.5,
+   "review": null
+  },
+  "T04": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 1,
+   "spec_node": {
+    "id": "T04",
+    "depends_on": [
+     "T02",
+     "T03"
+    ],
+    "difficulty": 1,
+    "cwd": "/workspace/plans/test-32a/app",
+    "timeout": 1200,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D · Verification ของ RoadCount (STUDENT_TAG hw-32a-2cab5t) ตาม README หัวข้อ ระยะ D (D1–D5) และเกณฑ์คะแนน D1–D5b ที่ /workspace/ref/hw/README.md · ไฟล์โจทย์ /workspace/ref/hw/problems/01_roadcount.md (หัวข้อ 9 = Test Case ขั้นต่ำ) · ข้อกำหนดของเว็บเพื่อการตรวจอยู่ใน README หัวข้อ ข้อกำหนดของเว็บเพื่อการตรวจ (บัญชี staff1 staff2 reviewer1 admin1 รหัส Hw-test-pass · API ทดสอบ X-Test-Key: hw-test-key · data-testid) · Requirement ที่ใช้อ้างอิง: app/ref-docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA) เท่านั้น · **ทดสอบแบบ black-box**: ห้ามเปิดหรืออ่านไฟล์ใดใน /workspace/plans/roadcount-32a/app (โค้ดเว็บ · scripts · INTEGRATION.md) ยกเว้น logs/nginx_access.log · ห้ามอ่านไฟล์ชื่อ BUGS-SECRET*, PROMPTS.md, โฟลเดอร์ plan/ agent-team/ results/answers/ และ /workspace/ref/a /workspace/ref/b ทั้งโฟลเดอร์ · เว็บโหมดจำลองเปิดด้วย tools/stack.sh up ที่ http://127.0.0.1:3431 (เปิดแล้วตอนเริ่ม run · ถ้า /api/health ไม่ตอบให้สั่ง tools/stack.sh up) · ข้อมูลเข้า: ไฟล์ภาพ (`submit-files`) · ผลของ mock มาจากชื่อไฟล์ เช่น `c12_b1_t3_a.jpg` และขนาดภาพ (R4 ด้านสั้น) ตามหัวข้อ รูปแบบจำลอง ในไฟล์โจทย์และ TEST-DATA.md · สร้างภาพทดสอบด้วย Pillow หรือ ffmpeg ใน test/e2e/fixtures/ · สำรวจด้วย playwright-cli (-s=<ชื่อ session ของตัวเอง> 1 session ต่อ 1 charter) · Playwright Test (TypeScript) ติดตั้งแล้วใน app/node_modules (npx playwright test) · ffmpeg มีใน PATH · ทุก Test Case มีรหัส TC-… และ GIF ที่ evidence/gif/TC-<รหัส>.gif (GIF 10 fps กว้าง 960 px ยาว ≤ 20 วินาที ≤ 3 MB ต่อไฟล์ · รวมทุกไฟล์ ≤ 80 MB) · ข้อความในเอกสารเป็นภาษาไทย รหัส/โค้ดเป็นอังกฤษ\nคุณรับผิดชอบบล็อก T04 (1 ใน 12 บล็อก): รวม EXPLORATION.md\nรายละเอียดงาน: อ่าน test/CHARTERS.md และ test/exploration/*.md เท่านั้น\nไฟล์ผลที่ต้องเขียน: /workspace/plans/test-32a/app/test/EXPLORATION.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/test-32a/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): EXPLORATION.md มีสิ่งที่พบของทุก charter (ผลที่คาดก่อนผลที่พบ) · ฟีเจอร์ที่พบ · กฎที่ยืนยันแล้ว · จุดที่เว็บไม่ตรง Requirement · ตารางความเสี่ยง P1/P2/P3 · ตารางสรุป charter · จำนวนที่ลอง · ✅ · ⚠️ · ❌\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/test-32a/app/test/exploration/part1.md (ผลของ T02: สำรวจ charter ชุดที่ 1)\n- /workspace/plans/test-32a/app/test/exploration/part2.md (ผลของ T03: สำรวจ charter ชุดที่ 2)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ test/EXPLORATION.md · ไฟล์ชั่วคราวใช้ /tmp/t04/\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "T02",
+    "T03"
+   ],
+   "planned": "cyolo2",
+   "started": "2026-12-19T01:50:52+07:00",
+   "account": "cyolo2",
+   "model": "gpt-6-luna",
+   "effort": "low",
+   "value": "เขียน [test/EXPLORATION.md](/workspace/plans/test-32a/app/test/EXPLORATION.md) แล้ว โดยรวม charter C1–C8 พร้อมผลคาด/ผลพบ ฟีเจอร์ กฎ จุดติดตาม และตารางความเสี่ยง  \nผ่านเกณฑ์ที่ระบุ: สรุป 120 กรณี (✅ 116 · ⚠️ 4 · ❌ 0) ครบทุก charter.",
+   "error": "",
+   "out": "/workspace/.agent-team/test-32a-20261219-014153/out/T04.md",
+   "ended": "2026-12-19T01:52:13+07:00",
+   "duration_s": 80.7,
+   "review": null
+  },
+  "T05": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "T05",
+    "depends_on": [
+     "T04"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/test-32a/app",
+    "timeout": 3600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D · Verification ของ RoadCount (STUDENT_TAG hw-32a-2cab5t) ตาม README หัวข้อ ระยะ D (D1–D5) และเกณฑ์คะแนน D1–D5b ที่ /workspace/ref/hw/README.md · ไฟล์โจทย์ /workspace/ref/hw/problems/01_roadcount.md (หัวข้อ 9 = Test Case ขั้นต่ำ) · ข้อกำหนดของเว็บเพื่อการตรวจอยู่ใน README หัวข้อ ข้อกำหนดของเว็บเพื่อการตรวจ (บัญชี staff1 staff2 reviewer1 admin1 รหัส Hw-test-pass · API ทดสอบ X-Test-Key: hw-test-key · data-testid) · Requirement ที่ใช้อ้างอิง: app/ref-docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA) เท่านั้น · **ทดสอบแบบ black-box**: ห้ามเปิดหรืออ่านไฟล์ใดใน /workspace/plans/roadcount-32a/app (โค้ดเว็บ · scripts · INTEGRATION.md) ยกเว้น logs/nginx_access.log · ห้ามอ่านไฟล์ชื่อ BUGS-SECRET*, PROMPTS.md, โฟลเดอร์ plan/ agent-team/ results/answers/ และ /workspace/ref/a /workspace/ref/b ทั้งโฟลเดอร์ · เว็บโหมดจำลองเปิดด้วย tools/stack.sh up ที่ http://127.0.0.1:3431 (เปิดแล้วตอนเริ่ม run · ถ้า /api/health ไม่ตอบให้สั่ง tools/stack.sh up) · ข้อมูลเข้า: ไฟล์ภาพ (`submit-files`) · ผลของ mock มาจากชื่อไฟล์ เช่น `c12_b1_t3_a.jpg` และขนาดภาพ (R4 ด้านสั้น) ตามหัวข้อ รูปแบบจำลอง ในไฟล์โจทย์และ TEST-DATA.md · สร้างภาพทดสอบด้วย Pillow หรือ ffmpeg ใน test/e2e/fixtures/ · สำรวจด้วย playwright-cli (-s=<ชื่อ session ของตัวเอง> 1 session ต่อ 1 charter) · Playwright Test (TypeScript) ติดตั้งแล้วใน app/node_modules (npx playwright test) · ffmpeg มีใน PATH · ทุก Test Case มีรหัส TC-… และ GIF ที่ evidence/gif/TC-<รหัส>.gif (GIF 10 fps กว้าง 960 px ยาว ≤ 20 วินาที ≤ 3 MB ต่อไฟล์ · รวมทุกไฟล์ ≤ 80 MB) · ข้อความในเอกสารเป็นภาษาไทย รหัส/โค้ดเป็นอังกฤษ\nคุณรับผิดชอบบล็อก T05 (1 ใน 12 บล็อก): Test Plan ≥ 30 Test Case\nรายละเอียดงาน: ครอบคลุม V1–V16 ของ README (R1–R4 ค่าขอบ · G7 · G1/G2 · G3 · G4 · G5 · G6 · G8 · G9–G11 + CSV · G12 · telemetry 2 upstream · หยุด mock-ai-1) · TC ที่ใช้เวลานานให้ออกแบบให้ GIF ยาว ≤ 20 วินาทีได้ (เช่น ส่งผ่าน API แล้วถ่ายเฉพาะหน้าผล) · ระบุ TC ที่ต้องใช้ tools/stack.sh stop-mock1\nไฟล์ผลที่ต้องเขียน: /workspace/plans/test-32a/app/test/TEST-PLAN.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/test-32a/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ≥ 34 Test Case รหัส TC-… · มี Test Case ขั้นต่ำในหัวข้อ 9 ของไฟล์โจทย์ครบทุกรหัส (ใช้รหัสเดิม) · ตาราง Traceability ทุก FR และ BR มี TC ≥ 1 · Exit Criteria เป็นเงื่อนไขตัวเลข ≥ 2 ข้อ · ทุก TC มีขั้นตอน ข้อมูลเข้า และผลที่คาด\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/test-32a/app/test/EXPLORATION.md (ผลของ T04: รวม EXPLORATION.md)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ test/TEST-PLAN.md · ไฟล์ชั่วคราวใช้ /tmp/t05/\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "T04"
+   ],
+   "planned": "yolo2",
+   "started": "2026-12-19T01:52:14+07:00",
+   "account": "yolo2",
+   "model": "opus",
+   "effort": "high",
+   "value": "เขียน `/workspace/plans/test-32a/app/test/TEST-PLAN.md` แล้ว และผ่านเกณฑ์เสร็จครบทุกข้อ:\n- มี Test Case 112 ข้อ และทุกข้อมีขั้นตอน ข้อมูลเข้า และผลที่คาด\n- Test Case ขั้นต่ำหัวข้อ 9 ครบ 17 ข้อด้วยรหัสเดิม\n- ตาราง Traceability ครอบคลุม FR ครบ 25/25 และ BR ครบ 16/16\n- Exit Criteria เป็นเงื่อนไขตัวเลข 9 ข้อ\n- ผูกกับ V1–V17 ครบ\n\nข้อมูลที่ระบุไว้ในแผนสำหรับทีม:\n- **ต้องใช้ `tools/stack.sh stop-mock1`:** TC-FO-1 และ TC-FO-2\n- **TC ที่เตรียมข้อมูลนาน:** ส่งข้อมูลผ่าน API ก่อน แล้วบันทึกวิดีโอเฉพาะช่วงตรวจผล เพื่อให้ GIF ยาวไม่เกิน 20 วินาที\n- **ไม่ได้ใส่เป็น Test Case:** กรณี upstream ล่มทั้งสองตัวพร้อมกัน เพราะ `stack.sh` หยุดได้แค่ `mock-ai-1` และกรณีที่ต้องเป็น unit test เพราะทดสอบแบบ black-box ไม่ได้ ทั้งสองเรื่องบันทึกไว้ในหัวข้อนอกขอบเขตและความเสี่ยงพร้อมเหตุผล",
+   "error": "",
+   "out": "/workspace/.agent-team/test-32a-20261219-014153/out/T05.md",
+   "ended": "2026-12-19T08:19:08+07:00",
+   "duration_s": 23214.5,
+   "review": null
+  },
+  "T06": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "T06",
+    "depends_on": [
+     "T05"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/test-32a/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D · Verification ของ RoadCount (STUDENT_TAG hw-32a-2cab5t) ตาม README หัวข้อ ระยะ D (D1–D5) และเกณฑ์คะแนน D1–D5b ที่ /workspace/ref/hw/README.md · ไฟล์โจทย์ /workspace/ref/hw/problems/01_roadcount.md (หัวข้อ 9 = Test Case ขั้นต่ำ) · ข้อกำหนดของเว็บเพื่อการตรวจอยู่ใน README หัวข้อ ข้อกำหนดของเว็บเพื่อการตรวจ (บัญชี staff1 staff2 reviewer1 admin1 รหัส Hw-test-pass · API ทดสอบ X-Test-Key: hw-test-key · data-testid) · Requirement ที่ใช้อ้างอิง: app/ref-docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA) เท่านั้น · **ทดสอบแบบ black-box**: ห้ามเปิดหรืออ่านไฟล์ใดใน /workspace/plans/roadcount-32a/app (โค้ดเว็บ · scripts · INTEGRATION.md) ยกเว้น logs/nginx_access.log · ห้ามอ่านไฟล์ชื่อ BUGS-SECRET*, PROMPTS.md, โฟลเดอร์ plan/ agent-team/ results/answers/ และ /workspace/ref/a /workspace/ref/b ทั้งโฟลเดอร์ · เว็บโหมดจำลองเปิดด้วย tools/stack.sh up ที่ http://127.0.0.1:3431 (เปิดแล้วตอนเริ่ม run · ถ้า /api/health ไม่ตอบให้สั่ง tools/stack.sh up) · ข้อมูลเข้า: ไฟล์ภาพ (`submit-files`) · ผลของ mock มาจากชื่อไฟล์ เช่น `c12_b1_t3_a.jpg` และขนาดภาพ (R4 ด้านสั้น) ตามหัวข้อ รูปแบบจำลอง ในไฟล์โจทย์และ TEST-DATA.md · สร้างภาพทดสอบด้วย Pillow หรือ ffmpeg ใน test/e2e/fixtures/ · สำรวจด้วย playwright-cli (-s=<ชื่อ session ของตัวเอง> 1 session ต่อ 1 charter) · Playwright Test (TypeScript) ติดตั้งแล้วใน app/node_modules (npx playwright test) · ffmpeg มีใน PATH · ทุก Test Case มีรหัส TC-… และ GIF ที่ evidence/gif/TC-<รหัส>.gif (GIF 10 fps กว้าง 960 px ยาว ≤ 20 วินาที ≤ 3 MB ต่อไฟล์ · รวมทุกไฟล์ ≤ 80 MB) · ข้อความในเอกสารเป็นภาษาไทย รหัส/โค้ดเป็นอังกฤษ\nคุณรับผิดชอบบล็อก T06 (1 ใน 12 บล็อก): ตรวจไขว้ Test Plan (อีกค่าย)\nรายละเอียดงาน: ตรวจ TEST-PLAN.md เทียบ README หัวข้อ ระยะ D และเกณฑ์ D2a–D2d · ไฟล์โจทย์หัวข้อ 9 · app/ref-docs/ · ห้ามแก้ TEST-PLAN.md เอง · เว้นหัวข้อ 'ผลการแก้' ไว้ให้ T07\nไฟล์ผลที่ต้องเขียน: /workspace/plans/test-32a/app/test/PLAN-REVIEW.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/test-32a/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): PLAN-REVIEW.md ระบุ CLI ผู้ตรวจ (Codex) และบัญชีที่ใช้ตรวจ · CLI ผู้เขียน Test Plan (Claude Code) · รายการข้อค้นพบพร้อมระดับ สูง/กลาง/ต่ำ และเหตุผล · ข้อรุนแรงสูงทุกข้อมีข้อเสนอแก้ที่ทำได้\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/test-32a/app/test/TEST-PLAN.md (ผลของ T05: Test Plan ≥ 30 Test Case)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ test/PLAN-REVIEW.md · ไฟล์ชั่วคราวใช้ /tmp/t06/\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "T05"
+   ],
+   "planned": "cyolo2",
+   "started": "2026-12-19T08:19:09+07:00",
+   "account": "cyolo2",
+   "model": "gpt-6-luna",
+   "effort": "medium",
+   "value": "เขียนไฟล์ [test/PLAN-REVIEW.md](/workspace/plans/test-32a/app/test/PLAN-REVIEW.md) แล้ว ผลตรวจผ่านเกณฑ์ D2a–D2d และเว้นหัวข้อ “ผลการแก้” ให้ T07 ครับ",
+   "error": "",
+   "out": "/workspace/.agent-team/test-32a-20261219-014153/out/T06.md",
+   "ended": "2026-12-19T08:19:57+07:00",
+   "duration_s": 48.0,
+   "review": null
+  },
+  "T07": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "T07",
+    "depends_on": [
+     "T06"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/test-32a/app",
+    "timeout": 1200,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D · Verification ของ RoadCount (STUDENT_TAG hw-32a-2cab5t) ตาม README หัวข้อ ระยะ D (D1–D5) และเกณฑ์คะแนน D1–D5b ที่ /workspace/ref/hw/README.md · ไฟล์โจทย์ /workspace/ref/hw/problems/01_roadcount.md (หัวข้อ 9 = Test Case ขั้นต่ำ) · ข้อกำหนดของเว็บเพื่อการตรวจอยู่ใน README หัวข้อ ข้อกำหนดของเว็บเพื่อการตรวจ (บัญชี staff1 staff2 reviewer1 admin1 รหัส Hw-test-pass · API ทดสอบ X-Test-Key: hw-test-key · data-testid) · Requirement ที่ใช้อ้างอิง: app/ref-docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA) เท่านั้น · **ทดสอบแบบ black-box**: ห้ามเปิดหรืออ่านไฟล์ใดใน /workspace/plans/roadcount-32a/app (โค้ดเว็บ · scripts · INTEGRATION.md) ยกเว้น logs/nginx_access.log · ห้ามอ่านไฟล์ชื่อ BUGS-SECRET*, PROMPTS.md, โฟลเดอร์ plan/ agent-team/ results/answers/ และ /workspace/ref/a /workspace/ref/b ทั้งโฟลเดอร์ · เว็บโหมดจำลองเปิดด้วย tools/stack.sh up ที่ http://127.0.0.1:3431 (เปิดแล้วตอนเริ่ม run · ถ้า /api/health ไม่ตอบให้สั่ง tools/stack.sh up) · ข้อมูลเข้า: ไฟล์ภาพ (`submit-files`) · ผลของ mock มาจากชื่อไฟล์ เช่น `c12_b1_t3_a.jpg` และขนาดภาพ (R4 ด้านสั้น) ตามหัวข้อ รูปแบบจำลอง ในไฟล์โจทย์และ TEST-DATA.md · สร้างภาพทดสอบด้วย Pillow หรือ ffmpeg ใน test/e2e/fixtures/ · สำรวจด้วย playwright-cli (-s=<ชื่อ session ของตัวเอง> 1 session ต่อ 1 charter) · Playwright Test (TypeScript) ติดตั้งแล้วใน app/node_modules (npx playwright test) · ffmpeg มีใน PATH · ทุก Test Case มีรหัส TC-… และ GIF ที่ evidence/gif/TC-<รหัส>.gif (GIF 10 fps กว้าง 960 px ยาว ≤ 20 วินาที ≤ 3 MB ต่อไฟล์ · รวมทุกไฟล์ ≤ 80 MB) · ข้อความในเอกสารเป็นภาษาไทย รหัส/โค้ดเป็นอังกฤษ\nคุณรับผิดชอบบล็อก T07 (1 ใน 12 บล็อก): แก้ Test Plan ตามผลตรวจ\nรายละเอียดงาน: แก้ได้ 3 ไฟล์: test/PLAN-CHANGES.md · test/TEST-PLAN.md และหัวข้อ 'ผลการแก้' ท้าย test/PLAN-REVIEW.md (ไม่แก้ข้อความของผู้ตรวจ)\nไฟล์ผลที่ต้องเขียน: /workspace/plans/test-32a/app/test/PLAN-CHANGES.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/test-32a/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): PLAN-CHANGES.md บันทึกการแก้ทีละข้อ (ข้อค้นพบ → สิ่งที่แก้ → รหัส TC) · ข้อรุนแรงสูงทุกข้อใน PLAN-REVIEW.md ถูกแก้ใน TEST-PLAN.md และ PLAN-REVIEW.md มีหัวข้อ 'ผลการแก้' บอกสิ่งที่แก้ของทุกข้อรุนแรงสูง (และข้อกลางที่แก้) พร้อมรหัส TC\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/test-32a/app/test/PLAN-REVIEW.md (ผลของ T06: ตรวจไขว้ Test Plan (อีกค่าย))\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ test/PLAN-CHANGES.md · test/TEST-PLAN.md · หัวข้อ 'ผลการแก้' ท้าย test/PLAN-REVIEW.md · ไฟล์ชั่วคราวใช้ /tmp/t07/\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "T06"
+   ],
+   "planned": "yolo3",
+   "started": "2026-12-19T08:19:57+07:00",
+   "account": "yolo3",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียน `test/PLAN-CHANGES.md` และหัวข้อ \"ผลการแก้\" ท้าย `test/PLAN-REVIEW.md` ใต้ `/workspace/plans/test-32a/app/` แล้ว ผ่านเกณฑ์เสร็จ ผู้ตรวจไม่พบข้อรุนแรงสูงหรือข้อกลางเลย (0 ข้อ) จึงไม่ได้แก้ `TEST-PLAN.md` และบันทึกเหตุผลไว้ทั้งสองไฟล์ ผมนับซ้ำเองด้วยแล้ว ได้ 112 Test Case ตรงกับผู้ตรวจ",
+   "error": "",
+   "out": "/workspace/.agent-team/test-32a-20261219-014153/out/T07.md",
+   "ended": "2026-12-19T08:20:19+07:00",
+   "duration_s": 22.1,
+   "review": null
+  },
+  "T08": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "T08",
+    "depends_on": [
+     "T07"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/test-32a/app",
+    "timeout": 3600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D · Verification ของ RoadCount (STUDENT_TAG hw-32a-2cab5t) ตาม README หัวข้อ ระยะ D (D1–D5) และเกณฑ์คะแนน D1–D5b ที่ /workspace/ref/hw/README.md · ไฟล์โจทย์ /workspace/ref/hw/problems/01_roadcount.md (หัวข้อ 9 = Test Case ขั้นต่ำ) · ข้อกำหนดของเว็บเพื่อการตรวจอยู่ใน README หัวข้อ ข้อกำหนดของเว็บเพื่อการตรวจ (บัญชี staff1 staff2 reviewer1 admin1 รหัส Hw-test-pass · API ทดสอบ X-Test-Key: hw-test-key · data-testid) · Requirement ที่ใช้อ้างอิง: app/ref-docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA) เท่านั้น · **ทดสอบแบบ black-box**: ห้ามเปิดหรืออ่านไฟล์ใดใน /workspace/plans/roadcount-32a/app (โค้ดเว็บ · scripts · INTEGRATION.md) ยกเว้น logs/nginx_access.log · ห้ามอ่านไฟล์ชื่อ BUGS-SECRET*, PROMPTS.md, โฟลเดอร์ plan/ agent-team/ results/answers/ และ /workspace/ref/a /workspace/ref/b ทั้งโฟลเดอร์ · เว็บโหมดจำลองเปิดด้วย tools/stack.sh up ที่ http://127.0.0.1:3431 (เปิดแล้วตอนเริ่ม run · ถ้า /api/health ไม่ตอบให้สั่ง tools/stack.sh up) · ข้อมูลเข้า: ไฟล์ภาพ (`submit-files`) · ผลของ mock มาจากชื่อไฟล์ เช่น `c12_b1_t3_a.jpg` และขนาดภาพ (R4 ด้านสั้น) ตามหัวข้อ รูปแบบจำลอง ในไฟล์โจทย์และ TEST-DATA.md · สร้างภาพทดสอบด้วย Pillow หรือ ffmpeg ใน test/e2e/fixtures/ · สำรวจด้วย playwright-cli (-s=<ชื่อ session ของตัวเอง> 1 session ต่อ 1 charter) · Playwright Test (TypeScript) ติดตั้งแล้วใน app/node_modules (npx playwright test) · ffmpeg มีใน PATH · ทุก Test Case มีรหัส TC-… และ GIF ที่ evidence/gif/TC-<รหัส>.gif (GIF 10 fps กว้าง 960 px ยาว ≤ 20 วินาที ≤ 3 MB ต่อไฟล์ · รวมทุกไฟล์ ≤ 80 MB) · ข้อความในเอกสารเป็นภาษาไทย รหัส/โค้ดเป็นอังกฤษ\nคุณรับผิดชอบบล็อก T08 (1 ใน 12 บล็อก): โครง Playwright + TC กติกาเฉพาะข้อ\nรายละเอียดงาน: ชื่อ test ขึ้นต้นด้วยรหัส TC เช่น 'TC-R1-1 …' เพื่อจับคู่ GIF · fixtures สร้างอัตโนมัติใน test/e2e/fixtures/ · ใช้ API ทดสอบ reset ก่อนแต่ละ TC\nไฟล์ผลที่ต้องเขียน: /workspace/plans/test-32a/app/test/e2e/rules.spec.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/test-32a/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): test/e2e/playwright.config.ts (baseURL http://127.0.0.1:3431 · video on · workers 1) · test/e2e/helpers.ts (login · reset · pause/resume dispatcher · submit · รอสถานะสุดท้าย · อ่าน data-*) · test/e2e/tools/to-gif.sh (webm → GIF ตามเพดาน) · rules.spec.ts ครอบคลุม TC ของ R1–R4 · G7 · TC-MOCK ตาม TEST-PLAN.md · npx playwright test test/e2e/rules.spec.ts รันได้ (ผ่านหรือไม่ผ่านตามจริง)\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/test-32a/app/test/PLAN-CHANGES.md (ผลของ T07: แก้ Test Plan ตามผลตรวจ)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ test/e2e/playwright.config.ts · test/e2e/helpers.ts · test/e2e/tools/ · test/e2e/fixtures/ · test/e2e/rules.spec.ts · package.json (เพิ่ม script ได้) · ไฟล์ชั่วคราวใช้ /tmp/t08/\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "T07"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-19T08:20:19+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "I wrote `test/e2e/playwright.config.ts`, `helpers.ts`, `tools/to-gif.sh`, `tools/make-image.py`, `rules.spec.ts` and `fixtures/rules/` (33 auto-generated images), plus 3 scripts in `package.json`. All completion criteria are met: `npx playwright test test/e2e/rules.spec.ts` passed 27/27 in 1.5 minutes. That covers R1–R4, G7, TC-PRI-1, TC-MOCK-1–3 and TC-EVAL-1, with a reset before every TC. `to-gif.sh` turned the 27 webm videos into GIFs at 10 fps, 960 px wide, all under 3 MB, 9.1 MB total. I wrote those test GIFs to `/tmp/t08/gif`, not `evidence/gif`, because that folder isn't in my list of writable files.",
+   "error": "",
+   "out": "/workspace/.agent-team/test-32a-20261219-014153/out/T08.md",
+   "ended": "2026-12-19T10:13:37+07:00",
+   "duration_s": 6797.4,
+   "review": null
+  },
+  "T09": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "T09",
+    "depends_on": [
+     "T08"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/test-32a/app",
+    "timeout": 3600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D · Verification ของ RoadCount (STUDENT_TAG hw-32a-2cab5t) ตาม README หัวข้อ ระยะ D (D1–D5) และเกณฑ์คะแนน D1–D5b ที่ /workspace/ref/hw/README.md · ไฟล์โจทย์ /workspace/ref/hw/problems/01_roadcount.md (หัวข้อ 9 = Test Case ขั้นต่ำ) · ข้อกำหนดของเว็บเพื่อการตรวจอยู่ใน README หัวข้อ ข้อกำหนดของเว็บเพื่อการตรวจ (บัญชี staff1 staff2 reviewer1 admin1 รหัส Hw-test-pass · API ทดสอบ X-Test-Key: hw-test-key · data-testid) · Requirement ที่ใช้อ้างอิง: app/ref-docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA) เท่านั้น · **ทดสอบแบบ black-box**: ห้ามเปิดหรืออ่านไฟล์ใดใน /workspace/plans/roadcount-32a/app (โค้ดเว็บ · scripts · INTEGRATION.md) ยกเว้น logs/nginx_access.log · ห้ามอ่านไฟล์ชื่อ BUGS-SECRET*, PROMPTS.md, โฟลเดอร์ plan/ agent-team/ results/answers/ และ /workspace/ref/a /workspace/ref/b ทั้งโฟลเดอร์ · เว็บโหมดจำลองเปิดด้วย tools/stack.sh up ที่ http://127.0.0.1:3431 (เปิดแล้วตอนเริ่ม run · ถ้า /api/health ไม่ตอบให้สั่ง tools/stack.sh up) · ข้อมูลเข้า: ไฟล์ภาพ (`submit-files`) · ผลของ mock มาจากชื่อไฟล์ เช่น `c12_b1_t3_a.jpg` และขนาดภาพ (R4 ด้านสั้น) ตามหัวข้อ รูปแบบจำลอง ในไฟล์โจทย์และ TEST-DATA.md · สร้างภาพทดสอบด้วย Pillow หรือ ffmpeg ใน test/e2e/fixtures/ · สำรวจด้วย playwright-cli (-s=<ชื่อ session ของตัวเอง> 1 session ต่อ 1 charter) · Playwright Test (TypeScript) ติดตั้งแล้วใน app/node_modules (npx playwright test) · ffmpeg มีใน PATH · ทุก Test Case มีรหัส TC-… และ GIF ที่ evidence/gif/TC-<รหัส>.gif (GIF 10 fps กว้าง 960 px ยาว ≤ 20 วินาที ≤ 3 MB ต่อไฟล์ · รวมทุกไฟล์ ≤ 80 MB) · ข้อความในเอกสารเป็นภาษาไทย รหัส/โค้ดเป็นอังกฤษ\nคุณรับผิดชอบบล็อก T09 (1 ใน 12 บล็อก): TC ของ Dispatcher และการรับงาน (G1–G6)\nรายละเอียดงาน: ใช้ helpers.ts ของ T08 (ห้ามแก้ · ถ้าต้องเพิ่มให้เขียน test/e2e/helpers-g.ts) · TC ที่ส่ง 200 รายการให้ส่งผ่าน API แล้วถ่ายเฉพาะผล\nไฟล์ผลที่ต้องเขียน: /workspace/plans/test-32a/app/test/e2e/dispatcher.spec.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/test-32a/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): dispatcher.spec.ts ครอบคลุม TC ของ G1 G2 G3 G4 G5 G6 ตาม TEST-PLAN.md (ตรวจ data-seq · data-urgent · data-attempts · 429 + Retry-After 60) · รันได้\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/test-32a/app/test/e2e/rules.spec.ts (ผลของ T08: โครง Playwright + TC กติกาเฉพาะข้อ)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ test/e2e/dispatcher.spec.ts · test/e2e/helpers-g.ts · test/e2e/fixtures/g_* · ไฟล์ชั่วคราวใช้ /tmp/t09/\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "T08"
+   ],
+   "planned": "yolo2",
+   "started": "2026-12-19T10:13:37+07:00",
+   "account": "yolo2",
+   "model": "opus",
+   "effort": "high",
+   "value": "The background watcher I started earlier, which was meant to wait until the shared stack was free, exited with \"still busy\". I think it was matching its own launching shell: that shell's command line contains the text \"playwright test\" and it was started from the test-32a folder. It doesn't affect the result, because I had already checked the stack by hand (no other test-32a Playwright processes were running and the nginx log had been quiet for about 15 minutes) and run the tests without it.\n\nThe result is unchanged: `test/e2e/dispatcher.spec.ts` and `test/e2e/helpers-g.ts` cover G1–G6 (36 TCs), and the full run passed 36/36, so the T09 completion criteria are met.",
+   "error": "",
+   "out": "/workspace/.agent-team/test-32a-20261219-014153/out/T09.md",
+   "ended": "2026-12-19T11:01:58+07:00",
+   "duration_s": 2900.2,
+   "review": null
+  },
+  "T10": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "T10",
+    "depends_on": [
+     "T08"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/test-32a/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D · Verification ของ RoadCount (STUDENT_TAG hw-32a-2cab5t) ตาม README หัวข้อ ระยะ D (D1–D5) และเกณฑ์คะแนน D1–D5b ที่ /workspace/ref/hw/README.md · ไฟล์โจทย์ /workspace/ref/hw/problems/01_roadcount.md (หัวข้อ 9 = Test Case ขั้นต่ำ) · ข้อกำหนดของเว็บเพื่อการตรวจอยู่ใน README หัวข้อ ข้อกำหนดของเว็บเพื่อการตรวจ (บัญชี staff1 staff2 reviewer1 admin1 รหัส Hw-test-pass · API ทดสอบ X-Test-Key: hw-test-key · data-testid) · Requirement ที่ใช้อ้างอิง: app/ref-docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA) เท่านั้น · **ทดสอบแบบ black-box**: ห้ามเปิดหรืออ่านไฟล์ใดใน /workspace/plans/roadcount-32a/app (โค้ดเว็บ · scripts · INTEGRATION.md) ยกเว้น logs/nginx_access.log · ห้ามอ่านไฟล์ชื่อ BUGS-SECRET*, PROMPTS.md, โฟลเดอร์ plan/ agent-team/ results/answers/ และ /workspace/ref/a /workspace/ref/b ทั้งโฟลเดอร์ · เว็บโหมดจำลองเปิดด้วย tools/stack.sh up ที่ http://127.0.0.1:3431 (เปิดแล้วตอนเริ่ม run · ถ้า /api/health ไม่ตอบให้สั่ง tools/stack.sh up) · ข้อมูลเข้า: ไฟล์ภาพ (`submit-files`) · ผลของ mock มาจากชื่อไฟล์ เช่น `c12_b1_t3_a.jpg` และขนาดภาพ (R4 ด้านสั้น) ตามหัวข้อ รูปแบบจำลอง ในไฟล์โจทย์และ TEST-DATA.md · สร้างภาพทดสอบด้วย Pillow หรือ ffmpeg ใน test/e2e/fixtures/ · สำรวจด้วย playwright-cli (-s=<ชื่อ session ของตัวเอง> 1 session ต่อ 1 charter) · Playwright Test (TypeScript) ติดตั้งแล้วใน app/node_modules (npx playwright test) · ffmpeg มีใน PATH · ทุก Test Case มีรหัส TC-… และ GIF ที่ evidence/gif/TC-<รหัส>.gif (GIF 10 fps กว้าง 960 px ยาว ≤ 20 วินาที ≤ 3 MB ต่อไฟล์ · รวมทุกไฟล์ ≤ 80 MB) · ข้อความในเอกสารเป็นภาษาไทย รหัส/โค้ดเป็นอังกฤษ\nคุณรับผิดชอบบล็อก T10 (1 ใน 12 บล็อก): TC แก้ผล รายงาน สิทธิ์ telemetry\nรายละเอียดงาน: ใช้ helpers.ts ของ T08 (ห้ามแก้ · เพิ่มได้ที่ test/e2e/helpers-ops.ts)\nไฟล์ผลที่ต้องเขียน: /workspace/plans/test-32a/app/test/e2e/ops.spec.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/test-32a/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ops.spec.ts ครอบคลุม TC ของ G8 G9 G10 G11 (CSV ตรงกับ report-row) G12 · telemetry 2 upstream + nginx_access.log (path จาก tools/stack.sh nginx-log) · หยุด mock-ai-1 แล้วได้ผลไม่ใช่ ERROR ครบ (เปิดกลับท้าย test) · รันได้\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/test-32a/app/test/e2e/rules.spec.ts (ผลของ T08: โครง Playwright + TC กติกาเฉพาะข้อ)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ test/e2e/ops.spec.ts · test/e2e/helpers-ops.ts · test/e2e/fixtures/ops_* · ไฟล์ชั่วคราวใช้ /tmp/t10/\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "T08"
+   ],
+   "planned": "yolo3",
+   "started": "2026-12-19T10:13:38+07:00",
+   "account": "yolo3",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียน `/workspace/plans/test-32a/app/test/e2e/ops.spec.ts` และ `/workspace/plans/test-32a/app/test/e2e/helpers-ops.ts` แล้ว ผ่านเกณฑ์เสร็จ: รันชุดเต็มรอบสุดท้ายผ่านครบ 39 TC (ใช้เวลา 4.8 นาที) ครอบคลุม G8 (TC-G8-1–10), G9/G10, G11-1/2 (CSV ตรง report-row), G12-1–11, TEL-1, LB-1, NGX-1 และ FO-1/2 (หยุด mock-ai-1 ได้ผลไม่ใช่ ERROR ครบ แล้วเปิดกลับ ตอนจบ mock-ai-1 ทำงานอยู่)\n\nข้อควรรู้เวลารัน: ให้ใส่ `--output /tmp/t10/out` เพราะ agent อื่นรัน playwright ด้วย outputDir เดียวกันแล้วลบไฟล์ของกันและกัน และควรรันตอนไม่มี agent อื่นรันบน stack ซึ่งใช้ร่วมกัน ไม่งั้น reset หรือการส่งงานของ agent อื่นทำให้ TC พังเอง",
+   "error": "",
+   "out": "/workspace/.agent-team/test-32a-20261219-014153/out/T10.md",
+   "ended": "2026-12-19T10:39:36+07:00",
+   "duration_s": 1558.6,
+   "review": null
+  },
+  "T11": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "T11",
+    "depends_on": [
+     "T09",
+     "T10"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/test-32a/app",
+    "timeout": 3600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D · Verification ของ RoadCount (STUDENT_TAG hw-32a-2cab5t) ตาม README หัวข้อ ระยะ D (D1–D5) และเกณฑ์คะแนน D1–D5b ที่ /workspace/ref/hw/README.md · ไฟล์โจทย์ /workspace/ref/hw/problems/01_roadcount.md (หัวข้อ 9 = Test Case ขั้นต่ำ) · ข้อกำหนดของเว็บเพื่อการตรวจอยู่ใน README หัวข้อ ข้อกำหนดของเว็บเพื่อการตรวจ (บัญชี staff1 staff2 reviewer1 admin1 รหัส Hw-test-pass · API ทดสอบ X-Test-Key: hw-test-key · data-testid) · Requirement ที่ใช้อ้างอิง: app/ref-docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA) เท่านั้น · **ทดสอบแบบ black-box**: ห้ามเปิดหรืออ่านไฟล์ใดใน /workspace/plans/roadcount-32a/app (โค้ดเว็บ · scripts · INTEGRATION.md) ยกเว้น logs/nginx_access.log · ห้ามอ่านไฟล์ชื่อ BUGS-SECRET*, PROMPTS.md, โฟลเดอร์ plan/ agent-team/ results/answers/ และ /workspace/ref/a /workspace/ref/b ทั้งโฟลเดอร์ · เว็บโหมดจำลองเปิดด้วย tools/stack.sh up ที่ http://127.0.0.1:3431 (เปิดแล้วตอนเริ่ม run · ถ้า /api/health ไม่ตอบให้สั่ง tools/stack.sh up) · ข้อมูลเข้า: ไฟล์ภาพ (`submit-files`) · ผลของ mock มาจากชื่อไฟล์ เช่น `c12_b1_t3_a.jpg` และขนาดภาพ (R4 ด้านสั้น) ตามหัวข้อ รูปแบบจำลอง ในไฟล์โจทย์และ TEST-DATA.md · สร้างภาพทดสอบด้วย Pillow หรือ ffmpeg ใน test/e2e/fixtures/ · สำรวจด้วย playwright-cli (-s=<ชื่อ session ของตัวเอง> 1 session ต่อ 1 charter) · Playwright Test (TypeScript) ติดตั้งแล้วใน app/node_modules (npx playwright test) · ffmpeg มีใน PATH · ทุก Test Case มีรหัส TC-… และ GIF ที่ evidence/gif/TC-<รหัส>.gif (GIF 10 fps กว้าง 960 px ยาว ≤ 20 วินาที ≤ 3 MB ต่อไฟล์ · รวมทุกไฟล์ ≤ 80 MB) · ข้อความในเอกสารเป็นภาษาไทย รหัส/โค้ดเป็นอังกฤษ\nคุณรับผิดชอบบล็อก T11 (1 ใน 12 บล็อก): รันทั้งหมด + GIF + TEST-REPORT\nรายละเอียดงาน: บล็อกรวม แก้ไฟล์ใน test/e2e/ ได้เมื่อเป็นสคริปต์ผิด (บันทึกใน TEST-REPORT ว่าแก้อะไร) · ห้ามแก้ผลที่คาดใน TEST-PLAN.md เพื่อให้ผ่าน\nไฟล์ผลที่ต้องเขียน: /workspace/plans/test-32a/app/test/TEST-REPORT.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/test-32a/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): รันทุก spec กับ BUG_MODE=0 · ทุก TC ใน TEST-PLAN.md มีผลรายข้อและ GIF ที่ evidence/gif/TC-*.gif ตามเพดาน (รวม ≤ 80 MB) · ข้อที่ไม่ผ่านจัดเป็น เว็บผิด / แผนผิด / สคริปต์ผิด พร้อมเหตุผล · ประเมิน Exit Criteria เป็นตัวเลข · ผลดิบอยู่ที่ test/evidence/run-normal/\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/test-32a/app/test/e2e/dispatcher.spec.ts (ผลของ T09: TC ของ Dispatcher และการรับงาน (G1–G6))\n- /workspace/plans/test-32a/app/test/e2e/ops.spec.ts (ผลของ T10: TC แก้ผล รายงาน สิทธิ์ telemetry)\nบล็อกนี้เป็นบล็อกรวมระบบ/ทดสอบสุดท้าย (รันคนเดียว) แก้ไฟล์ของบล็อกอื่นได้เท่าที่จำเป็นเพื่อรวมและทดสอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่\n\nหมายเหตุจากผู้ควบคุม (resume หลัง T11 รอบแรกหมดเวลา 3600 วินาที ก่อนเขียน TEST-REPORT):\n- รอบแรกรันชุดเต็มครบแล้ว 2 รอบ: test/evidence/run-normal/runA และ runB (111 test · 110 ผ่าน · 1 ไม่ผ่าน = TC-STAMP-1 เพราะ build-stamp แสดง commit `dev`) · GIF อยู่ที่ evidence/gif/ แล้ว 111 ไฟล์ · ผล JSON ของ Playwright อยู่ใน run.log ของแต่ละรอบ (reporter list,json)\n- ผู้ควบคุมแก้สภาพแวดล้อมแล้ว: tools/stack.sh ตั้ง GIT_COMMIT=81266f6 ให้เว็บ (stack เปิดใหม่แล้ว build-stamp = `hw-32a-2cab5t · mock · 81266f6`) · ถือว่า TC-STAMP-1 รอบแรกไม่ผ่านเพราะ 'สภาพแวดล้อมของการทดสอบ' ไม่ใช่เว็บผิด/แผนผิด/สคริปต์ผิด ให้บันทึกแบบนั้นใน TEST-REPORT\n- **ห้ามรันชุดเต็มซ้ำ** (ใช้เวลา ~14 นาทีต่อรอบ และเป็นเหตุให้หมดเวลา) · ให้รันซ้ำเฉพาะ TC-STAMP-1 และ test ที่ไม่มี GIF (เทียบรายชื่อ TC ใน TEST-PLAN.md กับไฟล์ evidence/gif/TC-*.gif) ผลดิบรอบนี้ไว้ที่ test/evidence/run-normal/runC/\n- จากนั้นเขียน test/TEST-REPORT.md ให้เสร็จก่อนเรื่องอื่น: ผลรายข้อของทุก TC (ใช้ผลของ runB เป็นหลัก + runC สำหรับข้อที่รันซ้ำ) · ลิงก์ GIF · การจัดกลุ่มข้อที่ไม่ผ่าน · Exit Criteria เป็นตัวเลข · ตรวจขนาด GIF รวมกับเพดาน\n- เขียน TEST-REPORT.md ทีละส่วนลงไฟล์ระหว่างทาง (อย่ารอเขียนทีเดียวตอนท้าย)",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "T09",
+    "T10"
+   ],
+   "planned": "yolo3",
+   "started": "2026-12-19T12:33:58+07:00",
+   "account": "yolo3",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียน `/workspace/plans/test-32a/app/test/TEST-REPORT.md` แล้ว แต่ยังไม่ผ่านเกณฑ์เสร็จครบ ขาด TC-BUG-1 ของระยะ D5 อีก 1 ข้อ (ต้องรันด้วย `BUG_MODE=1`)\n\n- **ผลรัน:** รัน 111 จาก 112 TC และผ่านทั้ง 111 ข้อ TC-STAMP-1 ไม่ผ่านใน runA และ runB เพราะ build-stamp แสดง commit `dev` ผมจัดเป็น \"สภาพแวดล้อมของการทดสอบ\" ตามที่ผู้ควบคุมสั่ง รันซ้ำใน `runC` แล้วผ่าน\n- **GIF:** มี 111 ไฟล์ที่ `evidence/gif/` รวม 59,152,912 B (เพดาน 80 MB) ไฟล์ใหญ่สุดคือ 2.54 MiB ทุกไฟล์กว้าง 960 px, 10 fps และยาวไม่เกิน 20 วินาที ส่วน TC-BUG-1 ยังไม่มี GIF\n- **Exit Criteria:** ผ่าน EX-2, EX-3, EX-4, EX-6, EX-7 และ EX-8 ส่วน EX-1, EX-5 และ EX-9 ค้างเพราะ TC-BUG-1\n- **TEST-REPORT.md:** มีผลรายข้อพร้อมลิงก์ GIF การจัดกลุ่มข้อที่ไม่ผ่าน และตัวเลข Exit Criteria ครบ ผมไม่ได้แก้ไฟล์ใน `test/e2e/` รอบนี้ และไม่ได้แก้ผลที่คาดใน TEST-PLAN.md",
+   "error": "",
+   "out": "/workspace/.agent-team/test-32a-20261219-014153/out/T11.md",
+   "ended": "2026-12-19T12:35:58+07:00",
+   "duration_s": 120.1,
+   "review": null
+  },
+  "T12": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "T12",
+    "depends_on": [
+     "T11"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/test-32a/app",
+    "timeout": 3600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D · Verification ของ RoadCount (STUDENT_TAG hw-32a-2cab5t) ตาม README หัวข้อ ระยะ D (D1–D5) และเกณฑ์คะแนน D1–D5b ที่ /workspace/ref/hw/README.md · ไฟล์โจทย์ /workspace/ref/hw/problems/01_roadcount.md (หัวข้อ 9 = Test Case ขั้นต่ำ) · ข้อกำหนดของเว็บเพื่อการตรวจอยู่ใน README หัวข้อ ข้อกำหนดของเว็บเพื่อการตรวจ (บัญชี staff1 staff2 reviewer1 admin1 รหัส Hw-test-pass · API ทดสอบ X-Test-Key: hw-test-key · data-testid) · Requirement ที่ใช้อ้างอิง: app/ref-docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA) เท่านั้น · **ทดสอบแบบ black-box**: ห้ามเปิดหรืออ่านไฟล์ใดใน /workspace/plans/roadcount-32a/app (โค้ดเว็บ · scripts · INTEGRATION.md) ยกเว้น logs/nginx_access.log · ห้ามอ่านไฟล์ชื่อ BUGS-SECRET*, PROMPTS.md, โฟลเดอร์ plan/ agent-team/ results/answers/ และ /workspace/ref/a /workspace/ref/b ทั้งโฟลเดอร์ · เว็บโหมดจำลองเปิดด้วย tools/stack.sh up ที่ http://127.0.0.1:3431 (เปิดแล้วตอนเริ่ม run · ถ้า /api/health ไม่ตอบให้สั่ง tools/stack.sh up) · ข้อมูลเข้า: ไฟล์ภาพ (`submit-files`) · ผลของ mock มาจากชื่อไฟล์ เช่น `c12_b1_t3_a.jpg` และขนาดภาพ (R4 ด้านสั้น) ตามหัวข้อ รูปแบบจำลอง ในไฟล์โจทย์และ TEST-DATA.md · สร้างภาพทดสอบด้วย Pillow หรือ ffmpeg ใน test/e2e/fixtures/ · สำรวจด้วย playwright-cli (-s=<ชื่อ session ของตัวเอง> 1 session ต่อ 1 charter) · Playwright Test (TypeScript) ติดตั้งแล้วใน app/node_modules (npx playwright test) · ffmpeg มีใน PATH · ทุก Test Case มีรหัส TC-… และ GIF ที่ evidence/gif/TC-<รหัส>.gif (GIF 10 fps กว้าง 960 px ยาว ≤ 20 วินาที ≤ 3 MB ต่อไฟล์ · รวมทุกไฟล์ ≤ 80 MB) · ข้อความในเอกสารเป็นภาษาไทย รหัส/โค้ดเป็นอังกฤษ\nคุณรับผิดชอบบล็อก T12 (1 ใน 12 บล็อก): ล่าบั๊ก BUG_MODE=1\nรายละเอียดงาน: ห้ามเปิดไฟล์ BUGS-SECRET หรือโค้ดเว็บ · ตัดสินจากผลทดสอบเท่านั้น · เปรียบเทียบกับ test/evidence/run-normal/\nไฟล์ผลที่ต้องเขียน: /workspace/plans/test-32a/app/test/BUG-HUNT.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/test-32a/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): tools/stack.sh bug → รันชุดทดสอบเดิมทั้งหมด → ผลดิบที่ test/evidence/bughunt/ (รายงาน JSON + รายการ TC ที่ผล 'ต่างจากรอบ BUG_MODE=0') · BUG-HUNT.md บอกกติกาที่สงสัยว่าผิดพร้อมรหัส TC ที่จับได้และค่าขอบที่ผิด · สรุปตัวเลข 'จับได้ X กติกา' · ท้ายสุด tools/stack.sh up กลับเป็น BUG_MODE=0\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/test-32a/app/test/TEST-REPORT.md (ผลของ T11: รันทั้งหมด + GIF + TEST-REPORT)\nบล็อกนี้เป็นบล็อกรวมระบบ/ทดสอบสุดท้าย (รันคนเดียว) แก้ไฟล์ของบล็อกอื่นได้เท่าที่จำเป็นเพื่อรวมและทดสอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่\n\nหมายเหตุจากผู้ควบคุม: tools/stack.sh ตั้ง GIT_COMMIT=81266f6 ให้เว็บแล้ว · ชุดเต็มใช้ราว 14 นาทีต่อรอบ (111 test · 1 worker) รันชุดเต็มด้วย BUG_MODE=1 แค่ 1 รอบ · เขียน BUG-HUNT.md ทีละส่วนระหว่างทาง · อย่าลืม tools/stack.sh up ตอนจบ",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "T11"
+   ],
+   "planned": "yolo1",
+   "error": "",
+   "ended": "2026-12-19T12:50:47+07:00",
+   "value": "เขียน `/workspace/plans/test-32a/app/test/BUG-HUNT.md` แล้ว ผ่านเกณฑ์เสร็จ: จับได้ 3 กติกา และ `tools/stack.sh up` กลับเป็น BUG_MODE=0 แล้ว (health ตอบ ok)\n\nชุดเต็มรันด้วย BUG_MODE=1 หนึ่งรอบ ผ่าน 108 จาก 111 ข้อ ผลดิบอยู่ที่ `test/evidence/bughunt/` (`run.log`, `report.json`, `diff-vs-normal.txt`)\n\n- **G3:** TC-G3-3 ไม่ผ่าน ชุดด่วน 6 ไฟล์ถูกรับ ส่วน 7 ไฟล์ถูกปฏิเสธ จึงเป็น off-by-one\n- **R1:** TC-R1-5 ไม่ผ่าน T=31 ได้ WARN แต่ควรเป็น ALERT\n- **R2:** TC-R2-2 ไม่ผ่าน สัดส่วน 40% พอดี ได้ WARN แต่ควรเป็น OK\n\nระหว่างตรวจ G3 ผมส่งชุดด่วน 5 และ 6 ไฟล์ด้วย staff1 ข้อมูลนี้ยังค้างอยู่ในฐานข้อมูล เพราะไม่ได้ reset",
+   "started": "2026-12-19T12:35:59+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "medium",
+   "out": "/workspace/.agent-team/test-32a-20261219-014153/out/T12.md",
+   "duration_s": 888.5,
+   "review": null
+  }
+ },
+ "accounts": {
+  "cyolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 8.2s",
+   "role": "ลูกทีม",
+   "stopped": true,
+   "quota": {
+    "account": "cyolo1",
+    "source": "sessions rollout",
+    "as_of": "2026-12-19T01:26:19+07:00",
+    "primary": {
+     "used_percent": 89.0,
+     "window_minutes": 1440,
+     "resets": "2026-12-19 20:56"
+    },
+    "session_pct": 89,
+    "week_pct": 89,
+    "plan": "free"
+   },
+   "stop_reason": "โควตา 89% ≥ เกณฑ์ 80%",
+   "unusable": null
+  },
+  "cyolo2": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 5.4s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "cyolo2",
+    "source": "sessions rollout",
+    "as_of": "2026-12-19T01:26:23+07:00",
+    "primary": {
+     "used_percent": 3.0,
+     "window_minutes": 43200,
+     "resets": "2027-01-17 21:35"
+    },
+    "week_pct": 3,
+    "plan": "free"
+   },
+   "unusable": null,
+   "stop_reason": null
+  },
+  "yolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 3.5s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo1",
+    "as_of": "2026-12-19T12:33:50+07:00",
+    "source": "/usage",
+    "session_pct": 29,
+    "session_resets": "",
+    "week_pct": 16,
+    "week_resets": ""
+   },
+   "unusable": null,
+   "stop_reason": null
+  },
+  "yolo2": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 3.1s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo2",
+    "as_of": "2026-12-19T12:33:52+07:00",
+    "source": "/usage",
+    "session_pct": 47,
+    "session_resets": "",
+    "week_pct": 25,
+    "week_resets": ""
+   },
+   "unusable": null,
+   "stop_reason": null
+  },
+  "yolo3": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 3.2s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo3",
+    "as_of": "2026-12-19T12:33:55+07:00",
+    "source": "/usage",
+    "session_pct": 19,
+    "session_resets": "",
+    "week_pct": 46,
+    "week_resets": ""
+   },
+   "unusable": null,
+   "stop_reason": null
+  }
+ },
+ "running": [],
+ "switches": [],
+ "lead_history": [],
+ "events": [],
+ "leader": {},
+ "final": null,
+ "pool": [
+  "cyolo1",
+  "cyolo2",
+  "yolo1",
+  "yolo2",
+  "yolo3"
+ ]
+}

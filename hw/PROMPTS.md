@@ -447,3 +447,34 @@ Claude Code ถามว่าจะให้ทีม AI เขียน Dashbo
 - คำนวณซ้ำจากข้อมูลดิบ: `status_agreement` บน validation และค่าทุกขั้นใน `summary.json` ตรงทั้งหมด (สคริปต์อิสระ ไม่ใช้โค้ดใน repo)
 - เขียน `results/train/COMPARE.md` (M4) · `results/serving/SERVING.md` (C5) · ภาพชุดลับที่ "ดูด้วยตาแล้วตอบผิด" เลือกจากภาพที่สถานะเปลี่ยนเมื่อขยับ threshold แล้ววาดกรอบของโมเดลลงภาพเพื่อนับเอง (ภาพชุดลับไม่ commit)
 - ค่าเช่าจริงของ App `hw-32a-2cab5t` จากหน้า Usage ของ Modal: **$3.21** (L4 $1.95 · CPU $0.75 · Memory $0.51)
+
+## ระยะ D · Verification (19 ธ.ค. 2569 01:41–13:05 · เวลาไทย)
+
+### การตัดสินใจของผู้สอบ
+
+ผู้สอบสั่งให้ทำงานต่อยาว ๆ โดยไม่ต้องรอถาม (**"โอเค เสร็จแล้วบอก ทำต่อยาวๆ"** · **"ทำยาว เลยถ้า token หมดก็รอ re แล้วทำต่อ"**) · Claude Code จึงวางแผน `test-32a` 12 บล็อก (T01–T12) แล้วให้ dag-planner + agent-team รันใน container `multi-account`
+
+### พรอมต์ที่ใช้
+
+พรอมต์เต็มของทุกบล็อกอยู่ใน [`plan/test-32a/graph.json`](plan/test-32a/graph.json) · ทุกบล็อกมีข้อห้ามแบบ black-box เหมือนกัน: อ้าง Requirement จาก `hw/docs/` (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA) เท่านั้น · **ห้ามเปิด** โค้ดเว็บ · `scripts/` · `INTEGRATION.md` · `BUGS-SECRET*` · `PROMPTS.md` · `plan/` · `agent-team/` · `results/answers/` · container ไม่ได้ mount ไฟล์เหล่านี้ให้โฟลเดอร์ทำงานของทีมทดสอบ (โฟลเดอร์ `ref-docs/` มีแค่ 4 เอกสาร)
+
+| บล็อก | งาน | บัญชี | ผล |
+|---|---|---|---|
+| T01 | Test Charter ≥ 4 ใบ | yolo1 | `test/CHARTERS.md` |
+| T02 · T03 | สำรวจ charter ด้วย playwright-cli | yolo2 · yolo1 | `test/exploration/` |
+| T04 | รวม EXPLORATION.md | cyolo2 (Codex) | `test/EXPLORATION.md` |
+| T05 | Test Plan ≥ 30 Test Case | yolo2 | `test/TEST-PLAN.md` |
+| T06 | ตรวจไขว้ Test Plan (อีกค่าย) | **cyolo2 (Codex)** | `test/PLAN-REVIEW.md` |
+| T07 | แก้ Test Plan ตามผลตรวจ | yolo3 | `test/PLAN-CHANGES.md` |
+| T08–T10 | Playwright spec (กติกาเฉพาะข้อ · Dispatcher G1–G6 · แก้ผล/รายงาน/สิทธิ์/telemetry) | yolo1 · yolo2 · yolo3 | `test/e2e/*.spec.ts` |
+| T11 | รันทั้งหมด 2 รอบ + GIF + TEST-REPORT | yolo3 | `test/TEST-REPORT.md` · `evidence/gif/TC-*.gif` |
+| T12 | ล่าบั๊ก `BUG_MODE=1` | yolo1 | `test/BUG-HUNT.md` · จับได้ **3 กติกา (G3 · R1 · R2)** |
+
+### สิ่งที่ผู้ควบคุมทำระหว่างและหลัง run
+
+- T11 รอบแรกหมดเวลา 3600 วินาที (รันครบ 111/112 TC แต่ยังไม่เขียน TEST-REPORT) · ผู้ควบคุมเติมหมายเหตุในพรอมต์ของ T11 และ T12 (ใช้ผลดิบที่รันแล้ว · ไม่ต้องรันชุดเต็มซ้ำ) แล้วสั่ง `team.py run --resume test-32a-20261219-014153` · T11 จบใน 2 นาที · T12 จบใน 14.8 นาที
+- TC-STAMP-1 (build-stamp) ไม่ผ่านใน runA/runB เพราะ `tools/stack.sh` ไม่ส่ง `GIT_COMMIT` ให้เว็บ จึงแสดง `dev` · แก้ให้ stack ตั้ง `GIT_COMMIT=81266f6` แล้ว T11 รันซ้ำใน runC → ผ่าน
+- TC-BUG-1 ไม่มี GIF (T12 เขียนผลเป็น JSON) · ผู้ควบคุมเขียน `test/e2e/bug1.spec.ts` ให้แสดงผลล่าบั๊กเป็นหน้าเว็บแล้วอัด GIF · เติมหัวข้อ 8 ใน `test/TEST-REPORT.md` (ไม่แก้ข้อความของทีม): **ผ่าน 112/112** · GIF 112 ไฟล์ 59,974,269 B · Exit Criteria EX-1…EX-9 ผ่านทั้งหมด
+- ตรวจ BUG-HUNT เทียบ `docs/BUGS-SECRET.md` (ผู้ควบคุมเปิดได้ · ทีมทดสอบเปิดไม่ได้): บั๊กที่ฝัง 3 ข้อ R1 (T ≥ 32) · R2 (≥ แทน >) · G3 (รับ 6 ไฟล์) **จับได้ครบ 3/3** (TC-R1-5 · TC-R2-2 · TC-G3-3) ไม่มีกติกาที่จับผิด
+- เครื่องของผู้ควบคุมหลับ (Modern Standby) 02:10–08:12 และ 08:22–10:10 (process หยุด ไม่เสียงาน) · แก้ k ใน `calib.json` และบันทึกท้าย `plan/test-32a/REPORT.md`
+- ไม่ commit ภาพ fixture (สร้างใหม่อัตโนมัติด้วย `helpers.ensureImage`) และวิดีโอดิบ/trace ของ Playwright (GIF คือหลักฐาน) · คัดลอกแผนไป `plan/test-32a/` และไฟล์ของ run ไป `agent-team/test-32a/` · คำตอบของแต่ละบล็อกอยู่ใน [`results/answers/D1-D5.md`](results/answers/D1-D5.md)
