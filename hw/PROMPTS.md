@@ -478,3 +478,21 @@ Claude Code ถามว่าจะให้ทีม AI เขียน Dashbo
 - ตรวจ BUG-HUNT เทียบ `docs/BUGS-SECRET.md` (ผู้ควบคุมเปิดได้ · ทีมทดสอบเปิดไม่ได้): บั๊กที่ฝัง 3 ข้อ R1 (T ≥ 32) · R2 (≥ แทน >) · G3 (รับ 6 ไฟล์) **จับได้ครบ 3/3** (TC-R1-5 · TC-R2-2 · TC-G3-3) ไม่มีกติกาที่จับผิด
 - เครื่องของผู้ควบคุมหลับ (Modern Standby) 02:10–08:12 และ 08:22–10:10 (process หยุด ไม่เสียงาน) · แก้ k ใน `calib.json` และบันทึกท้าย `plan/test-32a/REPORT.md`
 - ไม่ commit ภาพ fixture (สร้างใหม่อัตโนมัติด้วย `helpers.ensureImage`) และวิดีโอดิบ/trace ของ Playwright (GIF คือหลักฐาน) · คัดลอกแผนไป `plan/test-32a/` และไฟล์ของ run ไป `agent-team/test-32a/` · คำตอบของแต่ละบล็อกอยู่ใน [`results/answers/D1-D5.md`](results/answers/D1-D5.md)
+
+## ระยะ E · ปิดงาน (19 ธ.ค. 2569 · หลังปิดเครื่องเช่า)
+
+### คำสั่งของผู้สอบ
+
+- **"เราต้องทำให้คะแนนผ่านนะ"** → ผู้ควบคุม (Claude Code) อธิบายว่าคะแนนที่ขึ้นกับตัวเลขของโมเดลแก้ไม่ได้โดยไม่ปลอมผล จึงเน้นทำรายการที่ต้องครบทุกข้อของระยะ E ให้ครบ และตรวจตามรายการ "ตรวจตัวเองก่อนส่ง" ทีละข้อ
+- **"ทำเลย"** (อนุมัติ push หลักฐานปิดงานของแทร็ก B ขึ้น `evidence-live` ใน commit เดียวหลัง export บิล) · **"ต่อ"**
+
+### สิ่งที่ Claude Code ทำ
+
+| งาน | วิธี | ผล |
+|---|---|---|
+| `DELIVERY.md` (E3) | สคริปต์อ่านตาราง traceability ของ `docs/REQUIREMENTS.md` (User Story → FR/BR/NFR) · ตาราง Traceability ของ `test/TEST-PLAN.md` (FR/BR → TC) · ผลรายข้อของ `test/TEST-REPORT.md` แล้วสร้างตาราง User Story → Requirement → Test Case → ผล · ผู้ควบคุมตรวจด้วยตาและแก้เพิ่ม TC ของ `/telemetry` ในเรื่องหน้าสถานะระบบ · เรื่องความแม่นใช้ผลระยะ M/C | ครบทุกเรื่อง Must · ข้อสรุปส่งมอบตาม Exit Criteria |
+| README | ตารางสถานะ M · C · D · E · ลิงก์เอกสารทุกระยะ · ตารางเทียบหลักฐาน Vast.ai กับ Modal | — |
+| ตรวจตัวเอง (E2) | clone ใหม่จาก GitHub ลงโฟลเดอร์ชั่วคราว → `cp .env.example .env` → `docker compose build --no-cache` + `up -d` → วน `curl /api/health` · เทียบ sha256 ไฟล์ใน `results/` บน `origin/main` กับค่าล่าสุดใน `heartbeat.jsonl` · นับบรรทัด predictions เทียบ `manifest.csv` และหา `request_id` ใน `nginx_access.log` · คำนวณช่วงห่างของ heartbeat commit | ผ่านทุกข้อ (ตัวเลขใน `results/answers/E1-E3.md`) |
+| สแกนความลับ | อ่านค่าจริงของทุก key ใน `.env` ของเครื่องผู้สอบ (ไม่พิมพ์ค่า) แล้ว `git grep -F` ทุก commit ของทุก branch · ค้นรูปแบบ `github_pat_` · `ghp_` · `hf_` · `ak-` · `as-` · `sk-` · ค้นชื่อไฟล์ `.env` · credentials · storage state ในประวัติ | ไม่พบ (พบเฉพาะชื่อ-นามสกุลและ nonce ซึ่งต้องเปิดเผยตามโจทย์) |
+| บิลและ `cost.md` (E1) | ทำแล้วก่อนหน้า (export 06:29:31Z · `cost.md` $3.2073 · push ปิดงาน `6c58f85`) | — |
+| `build-stamp` ของ clone ใหม่ | clone ใหม่แสดงรหัส commit เป็น `dev` เพราะ `.env.example` ไม่มี `GIT_COMMIT` → ใส่ `GIT_COMMIT` = commit งานล่าสุด (ค่าเดียวกับ `hw_final_commit` ใน `submission.json`) ลง `.env.example` · ไม่แก้โค้ดเว็บ | — |
