@@ -1,0 +1,39 @@
+{
+  "tag": "hw-32a-2cab5t",
+  "t0_utc": "2026-12-19T05:10:27.271Z",
+  "stop_utc": "2026-12-19T05:10:57.270Z",
+  "restart_utc": "2026-12-19T05:11:57.777Z",
+  "stopped_upstreams": [
+    "127.0.0.1:8201",
+    "127.0.0.1:8202",
+    "127.0.0.1:8203",
+    "127.0.0.1:8204"
+  ],
+  "n_users": 64,
+  "config": "failover",
+  "run": 1,
+  "capacity_c3": 128,
+  "n_users_rule": "max(1, floor(capacity_c3 * 0.5))",
+  "duration_s": 90.0,
+  "stop_at_s": 30.0,
+  "stop_offset_s": 29.999,
+  "stop_cmd": [
+    "bash /root/hw/app/ai/serve/start.sh stop 8201",
+    "bash /root/hw/app/ai/serve/start.sh stop 8202",
+    "bash /root/hw/app/ai/serve/start.sh stop 8203",
+    "bash /root/hw/app/ai/serve/start.sh stop 8204"
+  ],
+  "stop_done_utc": "2026-12-19T05:10:58.277Z",
+  "stop_exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "stop_output": "{\"ts\":\"2026-12-19T05:10:58.167Z\",\"tag\":\"hw-32a-2cab5t\",\"src\":\"start.sh\",\"msg\":\"stopped port=8201 pid=7465\"} | {\"ts\":\"2026-12-19T05:10:58.271Z\",\"tag\":\"hw-32a-2cab5t\",\"src\":\"start.sh\",\"msg\":\"stopped port=8202 pid=7471\"} | {\"ts\":\"2026-12-19T05:10:57.857Z\",\"tag\":\"hw-32a-2cab5t\",\"src\":\"start.sh\",\"msg\":\"stopped port=8203 pid=7477\"} | {\"ts\":\"2026-12-19T05:10:58.165Z\",\"tag\":\"hw-32a-2cab5t\",\"src\":\"start.sh\",\"msg\":\"stopped port=8204 pid=7484\"}",
+  "still_up_after_stop": [],
+  "end_utc": "2026-12-19T05:11:57.631Z",
+  "restart_cmd": "bash /root/hw/app/ai/serve/start.sh start 8201 8202 8203 8204",
+  "restart_exit_code": 0,
+  "restart_done_utc": "2026-12-19T05:12:16.853Z"
+}

@@ -405,3 +405,45 @@ Claude Code ถามว่าจะให้ทีม AI เขียน Dashbo
 - เวลาจริงของ D06 รวมช่วงที่เครื่องผู้ควบคุมเข้า Modern Standby 02:10–08:12 · แก้ k ของ yolo ใน calib.json ให้หักช่วงหลับ (บันทึกท้าย `plan/dashboard-32/REPORT.md`)
 - ทดสอบกับ **Modal sandbox จริงแบบไม่มี GPU** (app `hw-probe` ชื่อ `dash-test` · รัน `fake_run.py` ใน sandbox · ปิดแล้ว): collector อ่าน phase/GPU/evidence sha ได้ · จับภาพ `train_` 10 ภาพ `eval_` 3 ภาพ อัปโหลดครบ `late=0` · `capture.py videos` **ล้ม** `TypeError: 'float' object cannot be interpreted as an integer` → แก้ `ModalSource._exec` ให้ส่ง `timeout` เป็น int → ได้ `train.mp4` 0.17 MB · `eval.mp4` 0.07 MB บนเครื่องเช่า · GIF 8 วินาที 960 px 2.4 MB
 - เพิ่มหัวข้อ "รันบน Windows" ใน `app/dashboard/README.md` · คัดลอกโค้ดเข้า `app/dashboard/` ของทั้ง 2 repo · แผน/ผล run ที่ `plan/dashboard-32/` และ `agent-team/dashboard-32/`
+
+## ระยะ M + C บน GPU จริง (19 ธ.ค. 2569 10:56–12:20 เวลาไทย · 03:56–05:20 UTC)
+
+### การตัดสินใจของผู้สอบ
+
+- ผู้สอบสั่ง **"เปิดเครื่องแทร็ก A เลย"** (อนุมัติเปิด Modal Sandbox ที่ใช้ GPU ของแทร็กนี้)
+- ถามว่าทำ 2 ข้อพร้อมกันได้ไหม แล้วตัดสินใจ **"ได้ทำทีละข้อ"** → แทร็ก B เปิดหลังแทร็ก A ปิดเครื่องแล้วเท่านั้น
+- ช่อง 1 ของ timelapse (หน้า Modal ที่เห็นป้ายเครื่อง) ผู้สอบล็อกอิน Modal เองด้วย GitHub ในหน้าต่าง Playwright (`login_state.py`) · storage state อยู่นอก repo
+- ไม่เทรนรอบที่ 2: ค่า `status_agreement` บน validation ได้ 71.6 (เป้า 75.0 บนชุดลับมีผลแค่ C2c 1 คะแนน) และเทรนซ้ำจะเขียนทับ `train-log.csv` ที่ heartbeat บันทึกแล้ว
+
+### สิ่งที่ Claude Code ทำบนเครื่องเช่า (ตาม runbook · ทุกคำสั่งผ่าน `_tools/hwbox.py sh` ของ Modal SDK)
+
+เครื่อง: Modal Sandbox `sb-bIkhOaVcFanDv2s3TaMUmi` · App `hw-32a-2cab5t` · `gpu="L4:2"` · CPU 12 · RAM 48 GB · โค้ด `hw/app/ai` จาก commit `5682293`
+
+| phase (UTC) | คำสั่ง | ผล |
+|---|---|---|
+| `setup` 03:56:15 | `sha256sum /root/recorder.py` (= `954d3c36…4f3a`) แล้ว `setsid nohup python3 recorder.py --nonce 2cab5tp5zu17 --examinee 32a --repo ~/evidence --watch ~/hw/results --phase-file ~/hw/PHASE --instance-id sb-bIkhOaVcFanDv2s3TaMUmi` เป็นงานแรก | push แรก 03:56:55Z · push ทุก 600 วินาที |
+| `setup` | `python3 ai/train/prepare_data.py` | train 2634 · val 458 · `split.json` `DATA-CARD.md` `class-map.json` |
+| `train` 04:03:15 | `python3 ai/train/train.py --gpus 2 --epochs 100 --budget-min 50` | DDP 2 ใบ · 1276 วินาที · `best.pt` epoch 74 · `conf_threshold` 0.46 · ช่วง `train` 25.7 นาที · ภาพ timelapse 77 ภาพ |
+| `eval` 04:28:58 | แตก zip ชุดลับ (ตรวจ sha256 กับ manifest) · `start.sh c3` · `start.sh nginx c3` · `eval_quality.py val` · `eval_quality.py hidden` · `capture.py videos` | val: Baseline 49.8 → เทรน 71.6 · ชุดลับ 200/200 ทั้ง 2 โมเดล error 0 · ภาพ eval 7 ภาพ · `train.mp4` 0.98 MB `eval.mp4` 0.12 MB สร้างบนเครื่องเช่า |
+| `serve` 04:32:46 | `hwbox.py tunnel` พอร์ต 8080 · เว็บบนเครื่องผู้สอบ `AI_MODE=gpu` · ส่ง 10 รายการแรกของ `ORDER` ด้วย staff1 · อัด `gpu-e2e.gif` | สถานะครบ 10/10 · `request_id` พบใน `nginx_access.log` 10/10 · ตอบจากทั้ง 2 กลุ่ม GPU · `results/deploy/E2E.md` |
+| `load` 04:36:55 | `loadgen.py --config c1 --setup` · `c2 --setup` · `c3 --setup` · อัด `gpu-load.gif` ระหว่าง c3 (เว็บส่งชุดภาพผ่าน `/api/batches` คู่กันให้ตัวนับขยับ) | ความจุ 16 · 32 · 128 · error 0 ทุกขั้น |
+| `failover` 05:10:18 | `failover.py` (64 คน · หยุด 8201–8204 ที่วินาที 30) · `summarize.py` · อัด `gpu-failover.gif` วินาที 23–43 | error 0 · 0 · 0 · ผ่าน |
+| `teardown` 05:14:01 | `vast_instance_end.json` (ข้อมูล sandbox ไม่มีค่าลับ) · tar `~/hw/results` กลับ (sha256 ตรง 23 ไฟล์) · `kill <pid recorder>` → `exit on signal 15 final_push=ok lines=528` (05:15:07Z) · ปิด sandbox 05:15:22Z | `instances_empty.txt` · วิดีโอย้อนตรวจอัด 05:19–05:20Z (ภายใน 5 นาทีหลังปิด) |
+
+### ปัญหาที่เจอและการแก้
+
+| ปัญหา | แก้ |
+|---|---|
+| build-stamp ของเว็บแสดง commit `dev` เพราะ `.env` ของเว็บไม่มี `GIT_COMMIT` | ตั้ง `GIT_COMMIT=5682293` แล้ว recreate เว็บก่อนอัด `gpu-load.gif` · **`gpu-e2e.gif` อัดก่อนแก้ จึงยังเห็น `dev`** (ป้ายเครื่อง · `AI_MODE=gpu` · instance id · เวลา UTC ถูกต้อง) · อัดซ้ำไม่ได้เพราะช่วง `serve` ผ่านไปแล้ว |
+| `/telemetry` ของเว็บคิดสถานะ up/down จากงานที่เว็บส่งเอง · ถ้าไม่มีงานจากเว็บ ตัวนับไม่ขยับ | ระหว่างอัด GIF ของ load/failover ให้สคริปต์ส่งชุดภาพผ่าน `/api/batches` ของเว็บทุกไม่กี่วินาที |
+| ตัวเฝ้าการเทรนใช้ `pgrep -f` ใน `bash -c` เดียวกันจึงจับ shell ตัวเอง (รายงานว่ายังเทรนอยู่ตลอด) | หยุดตัวเฝ้า · ตรวจด้วย PID จาก `ps` แทน |
+| หน้า Modal ล็อกอินด้วย Google ไม่ได้ใน Playwright ("This browser or app may not be secure") | ผู้สอบล็อกอินด้วย GitHub แทน · ตั้ง `--settle 10` ให้ panel1 |
+| วิดีโอย้อนตรวจรอบแรกไม่มีนาฬิกา/เบลอใน 6 วินาทีแรกของแต่ละหน้า | ใส่นาฬิกา UTC + nonce + ป้ายเครื่อง และการเบลอด้วย `add_init_script` ทุก 100 ms แล้วอัดใหม่ (53.8 วินาที · 1280×720 H.264) |
+
+### หลังปิดเครื่อง (บนเครื่องผู้สอบ)
+
+- แตก `results_a.tar.gz` ลง `hw/results/` ไม่แก้ไฟล์ · ตรวจ sha256 ทั้ง 23 ไฟล์ (รวม `best.pt`) กับค่าล่าสุดใน `heartbeat.jsonl` ของ `evidence-live` → ตรงทุกไฟล์
+- `loadgen_raw.jsonl` 134.8 MB บีบอัดเป็น `.gz` (`gzip -9 -n`) · `best.pt` ไม่ commit (แนบ Release `hw-final`)
+- คำนวณซ้ำจากข้อมูลดิบ: `status_agreement` บน validation และค่าทุกขั้นใน `summary.json` ตรงทั้งหมด (สคริปต์อิสระ ไม่ใช้โค้ดใน repo)
+- เขียน `results/train/COMPARE.md` (M4) · `results/serving/SERVING.md` (C5) · ภาพชุดลับที่ "ดูด้วยตาแล้วตอบผิด" เลือกจากภาพที่สถานะเปลี่ยนเมื่อขยับ threshold แล้ววาดกรอบของโมเดลลงภาพเพื่อนับเอง (ภาพชุดลับไม่ commit)
+- ค่าเช่าจริงของ App `hw-32a-2cab5t` จากหน้า Usage ของ Modal: **$3.21** (L4 $1.95 · CPU $0.75 · Memory $0.51)

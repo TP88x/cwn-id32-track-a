@@ -1,0 +1,34 @@
+{
+  "tag": "hw-32a-2cab5t",
+  "base_model": "yolo11s.pt",
+  "train_seconds": 1276.0,
+  "best_epoch": 74,
+  "files": [
+    {
+      "name": "best.pt",
+      "sha256": "682a66e8c9a1cf59942074f8333bb42b8d1615761c0ea245af5087c868fb7ab5",
+      "bytes": 19185370
+    }
+  ],
+  "method": "finetune",
+  "classes": [
+    "car",
+    "bus",
+    "truck"
+  ],
+  "image_size": 640,
+  "conf_threshold": 0.46,
+  "selected_checkpoint": "best.pt@epoch74",
+  "seed": 1980126940,
+  "dataset": "Francesco/vehicles-q0x2v@c8685b5cdb5d505fe9e79286a8c532729bcac470 (train 2634 · validation 458 · test not used)",
+  "validation": {
+    "status_agreement": 71.6,
+    "wape_car": 35.1,
+    "wape_bus": 49.0,
+    "wape_truck": 21.4,
+    "mAP50": 0.78012,
+    "mAP50_95": 0.50327
+  },
+  "smoke": false,
+  "created_utc": "2026-12-19T04:24:50.823Z"
+}

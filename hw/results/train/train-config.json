@@ -1,0 +1,88 @@
+{
+  "tag": "hw-32a-2cab5t",
+  "base_model": "yolo11s.pt",
+  "method": "finetune",
+  "seed": 1980126940,
+  "epochs": 100,
+  "epochs_planned": 100,
+  "batch_size": 32,
+  "learning_rate": 0.001429,
+  "optimizer": "AdamW",
+  "image_size": 640,
+  "gpus": 2,
+  "device": "0,1",
+  "conf_threshold": 0.46,
+  "selected_checkpoint": "best.pt@epoch74",
+  "classes": [
+    "car",
+    "bus",
+    "truck"
+  ],
+  "dataset": {
+    "name": "Francesco/vehicles-q0x2v",
+    "revision": "c8685b5cdb5d505fe9e79286a8c532729bcac470",
+    "train": "train",
+    "val": "validation",
+    "train_images": 2634,
+    "val_images": 458
+  },
+  "predict": {
+    "iou": 0.7,
+    "max_det": 300,
+    "agnostic_nms": false
+  },
+  "nbs": 64,
+  "workers": 8,
+  "patience": 100,
+  "close_mosaic": 10,
+  "cache": "false",
+  "deterministic": true,
+  "amp": true,
+  "conf_grid": "0.10,0.90,0.01",
+  "budget_minutes": 50.0,
+  "reserve_minutes": 5.0,
+  "smoke": false,
+  "run_dir": "/root/hw/runs/roadcount-yolo11s-20261219T040320Z",
+  "started_utc": "2026-12-19T04:03:20.785Z",
+  "finished_utc": "2026-12-19T04:24:50.823Z",
+  "status": "done",
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.16.0+cu132",
+    "ultralytics": "8.4.247"
+  },
+  "accumulate": 2,
+  "world_size": 2,
+  "train_images": 2634,
+  "val_images": 458,
+  "base_model_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+  "selection": {
+    "split": "validation",
+    "rule": "max status_agreement (R1-R3+G7) over checkpoints x conf grid; tie -> lower total |count error| -> best.pt -> lower conf",
+    "checkpoint": "best.pt",
+    "epoch": 74,
+    "status_agreement": 71.6,
+    "wape": {
+      "car": 35.1,
+      "bus": 49.0,
+      "truck": 21.4
+    },
+    "candidates": {
+      "best.pt": {
+        "conf": 0.46,
+        "status_agreement": 71.6,
+        "matches": 328,
+        "n": 458
+      },
+      "last.pt": {
+        "conf": 0.29,
+        "status_agreement": 70.3,
+        "matches": 322,
+        "n": 458
+      }
+    }
+  },
+  "best_epoch_by_map50_95": 74,
+  "budget_events": [],
+  "train_seconds": 1276.0
+}

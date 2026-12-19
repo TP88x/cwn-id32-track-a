@@ -1,0 +1,838 @@
+{
+  "tag": "hw-32a-2cab5t",
+  "slo": {
+    "p95_ms": 500,
+    "error_rate_pct_lt": 1.0,
+    "percentile": "nearest-rank xs[ceil(q*len(xs))-1] on counted successful requests",
+    "latency_ms": "t_end - t_start",
+    "warmup_s": 10,
+    "measure_s": 60,
+    "timeout_s": 60,
+    "ladder": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      48,
+      64,
+      96,
+      128,
+      192,
+      256
+    ],
+    "stop_rule": "2 levels in a row miss the SLO, or the ladder ends",
+    "source": "loadgen_raw.jsonl"
+  },
+  "c1": {
+    "capacity": 16,
+    "levels": [
+      {
+        "n": 1,
+        "run": 1,
+        "level_start": "2026-12-19T04:37:09.383Z",
+        "requests": 3132,
+        "errors": 0,
+        "ok": 3132,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 52.2,
+        "p95_ms": 21,
+        "p50_ms": 19,
+        "p99_ms": 22,
+        "max_ms": 47,
+        "pass": true,
+        "sent_total": 3640,
+        "per_gpu_ok": {
+          "gpu0": 3132
+        },
+        "per_upstream_ok": {
+          "127.0.0.1:8101": 3132
+        },
+        "error_kinds": {}
+      },
+      {
+        "n": 2,
+        "run": 1,
+        "level_start": "2026-12-19T04:38:19.453Z",
+        "requests": 3570,
+        "errors": 0,
+        "ok": 3570,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 59.5,
+        "p95_ms": 36,
+        "p50_ms": 33,
+        "p99_ms": 38,
+        "max_ms": 454,
+        "pass": true,
+        "sent_total": 4139,
+        "per_gpu_ok": {
+          "gpu0": 3570
+        },
+        "per_upstream_ok": {
+          "127.0.0.1:8101": 3570
+        },
+        "error_kinds": {}
+      },
+      {
+        "n": 4,
+        "run": 1,
+        "level_start": "2026-12-19T04:39:29.610Z",
+        "requests": 3624,
+        "errors": 0,
+        "ok": 3624,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 60.4,
+        "p95_ms": 70,
+        "p50_ms": 66,
+        "p99_ms": 72,
+        "max_ms": 82,
+        "pass": true,
+        "sent_total": 4227,
+        "per_gpu_ok": {
+          "gpu0": 3624
+        },
+        "per_upstream_ok": {
+          "127.0.0.1:8101": 3624
+        },
+        "error_kinds": {}
+      },
+      {
+        "n": 8,
+        "run": 1,
+        "level_start": "2026-12-19T04:40:39.758Z",
+        "requests": 3661,
+        "errors": 0,
+        "ok": 3661,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 61.0167,
+        "p95_ms": 139,
+        "p50_ms": 130,
+        "p99_ms": 142,
+        "max_ms": 150,
+        "pass": true,
+        "sent_total": 4279,
+        "per_gpu_ok": {
+          "gpu0": 3661
+        },
+        "per_upstream_ok": {
+          "127.0.0.1:8101": 3661
+        },
+        "error_kinds": {}
+      },
+      {
+        "n": 16,
+        "run": 1,
+        "level_start": "2026-12-19T04:41:49.908Z",
+        "requests": 3480,
+        "errors": 0,
+        "ok": 3480,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 58.0,
+        "p95_ms": 294,
+        "p50_ms": 273,
+        "p99_ms": 324,
+        "max_ms": 470,
+        "pass": true,
+        "sent_total": 4055,
+        "per_gpu_ok": {
+          "gpu0": 3480
+        },
+        "per_upstream_ok": {
+          "127.0.0.1:8101": 3480
+        },
+        "error_kinds": {}
+      },
+      {
+        "n": 32,
+        "run": 1,
+        "level_start": "2026-12-19T04:43:00.193Z",
+        "requests": 3485,
+        "errors": 0,
+        "ok": 3485,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 58.0833,
+        "p95_ms": 588,
+        "p50_ms": 546,
+        "p99_ms": 635,
+        "max_ms": 728,
+        "pass": false,
+        "sent_total": 4087,
+        "per_gpu_ok": {
+          "gpu0": 3485
+        },
+        "per_upstream_ok": {
+          "127.0.0.1:8101": 3485
+        },
+        "error_kinds": {}
+      },
+      {
+        "n": 48,
+        "run": 1,
+        "level_start": "2026-12-19T04:44:10.733Z",
+        "requests": 3559,
+        "errors": 0,
+        "ok": 3559,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 59.3167,
+        "p95_ms": 848,
+        "p50_ms": 804,
+        "p99_ms": 965,
+        "max_ms": 976,
+        "pass": false,
+        "sent_total": 4188,
+        "per_gpu_ok": {
+          "gpu0": 3559
+        },
+        "per_upstream_ok": {
+          "127.0.0.1:8101": 3559
+        },
+        "error_kinds": {}
+      }
+    ],
+    "ladder_complete": true,
+    "levels_expected": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      48
+    ],
+    "at_capacity": {
+      "n": 16,
+      "p95_ms": 294,
+      "throughput_rps": 58.0,
+      "error_rate_pct": 0.0
+    },
+    "peak_throughput_rps": 61.0167
+  },
+  "c2": {
+    "capacity": 32,
+    "levels": [
+      {
+        "n": 1,
+        "run": 1,
+        "level_start": "2026-12-19T04:45:33.271Z",
+        "requests": 2377,
+        "errors": 0,
+        "ok": 2377,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 39.6167,
+        "p95_ms": 27,
+        "p50_ms": 25,
+        "p99_ms": 28,
+        "max_ms": 56,
+        "pass": true,
+        "sent_total": 2763,
+        "per_gpu_ok": {
+          "gpu0": 2377
+        },
+        "per_upstream_ok": {
+          "127.0.0.1:8101": 2377
+        },
+        "error_kinds": {}
+      },
+      {
+        "n": 2,
+        "run": 1,
+        "level_start": "2026-12-19T04:46:43.363Z",
+        "requests": 4295,
+        "errors": 0,
+        "ok": 4295,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 71.5833,
+        "p95_ms": 29,
+        "p50_ms": 28,
+        "p99_ms": 31,
+        "max_ms": 449,
+        "pass": true,
+        "sent_total": 5013,
+        "per_gpu_ok": {
+          "gpu0": 4295
+        },
+        "per_upstream_ok": {
+          "127.0.0.1:8101": 4295
+        },
+        "error_kinds": {}
+      },
+      {
+        "n": 4,
+        "run": 1,
+        "level_start": "2026-12-19T04:47:53.452Z",
+        "requests": 7436,
+        "errors": 0,
+        "ok": 7436,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 123.9333,
+        "p95_ms": 34,
+        "p50_ms": 32,
+        "p99_ms": 49,
+        "max_ms": 204,
+        "pass": true,
+        "sent_total": 8700,
+        "per_gpu_ok": {
+          "gpu0": 7436
+        },
+        "per_upstream_ok": {
+          "127.0.0.1:8101": 7436
+        },
+        "error_kinds": {}
+      },
+      {
+        "n": 8,
+        "run": 1,
+        "level_start": "2026-12-19T04:49:03.598Z",
+        "requests": 8440,
+        "errors": 0,
+        "ok": 8440,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 140.6667,
+        "p95_ms": 58,
+        "p50_ms": 56,
+        "p99_ms": 61,
+        "max_ms": 297,
+        "pass": true,
+        "sent_total": 9832,
+        "per_gpu_ok": {
+          "gpu0": 8440
+        },
+        "per_upstream_ok": {
+          "127.0.0.1:8101": 8440
+        },
+        "error_kinds": {}
+      },
+      {
+        "n": 16,
+        "run": 1,
+        "level_start": "2026-12-19T04:50:13.766Z",
+        "requests": 8459,
+        "errors": 0,
+        "ok": 8459,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 140.9833,
+        "p95_ms": 120,
+        "p50_ms": 110,
+        "p99_ms": 261,
+        "max_ms": 284,
+        "pass": true,
+        "sent_total": 9883,
+        "per_gpu_ok": {
+          "gpu0": 8459
+        },
+        "per_upstream_ok": {
+          "127.0.0.1:8101": 8459
+        },
+        "error_kinds": {}
+      },
+      {
+        "n": 32,
+        "run": 1,
+        "level_start": "2026-12-19T04:51:23.949Z",
+        "requests": 8704,
+        "errors": 0,
+        "ok": 8704,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 145.0667,
+        "p95_ms": 222,
+        "p50_ms": 213,
+        "p99_ms": 382,
+        "max_ms": 394,
+        "pass": true,
+        "sent_total": 10150,
+        "per_gpu_ok": {
+          "gpu0": 8704
+        },
+        "per_upstream_ok": {
+          "127.0.0.1:8101": 8704
+        },
+        "error_kinds": {}
+      },
+      {
+        "n": 48,
+        "run": 1,
+        "level_start": "2026-12-19T04:52:34.280Z",
+        "requests": 8150,
+        "errors": 0,
+        "ok": 8150,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 135.8333,
+        "p95_ms": 502,
+        "p50_ms": 335,
+        "p99_ms": 585,
+        "max_ms": 634,
+        "pass": false,
+        "sent_total": 9579,
+        "per_gpu_ok": {
+          "gpu0": 8150
+        },
+        "per_upstream_ok": {
+          "127.0.0.1:8101": 8150
+        },
+        "error_kinds": {}
+      },
+      {
+        "n": 64,
+        "run": 1,
+        "level_start": "2026-12-19T04:53:44.621Z",
+        "requests": 7776,
+        "errors": 0,
+        "ok": 7776,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 129.6,
+        "p95_ms": 663,
+        "p50_ms": 463,
+        "p99_ms": 697,
+        "max_ms": 755,
+        "pass": false,
+        "sent_total": 9156,
+        "per_gpu_ok": {
+          "gpu0": 7776
+        },
+        "per_upstream_ok": {
+          "127.0.0.1:8101": 7776
+        },
+        "error_kinds": {}
+      }
+    ],
+    "ladder_complete": true,
+    "levels_expected": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      48,
+      64
+    ],
+    "at_capacity": {
+      "n": 32,
+      "p95_ms": 222,
+      "throughput_rps": 145.0667,
+      "error_rate_pct": 0.0
+    },
+    "peak_throughput_rps": 145.0667
+  },
+  "c3": {
+    "capacity": 128,
+    "levels": [
+      {
+        "n": 1,
+        "run": 1,
+        "level_start": "2026-12-19T04:55:19.337Z",
+        "requests": 2143,
+        "errors": 0,
+        "ok": 2143,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 35.7167,
+        "p95_ms": 31,
+        "p50_ms": 27,
+        "p99_ms": 36,
+        "max_ms": 72,
+        "pass": true,
+        "sent_total": 2482,
+        "per_gpu_ok": {
+          "gpu0": 1070,
+          "gpu1": 1073
+        },
+        "per_upstream_ok": {
+          "127.0.0.1:8101": 271,
+          "127.0.0.1:8102": 275,
+          "127.0.0.1:8103": 257,
+          "127.0.0.1:8104": 267,
+          "127.0.0.1:8201": 273,
+          "127.0.0.1:8202": 261,
+          "127.0.0.1:8203": 271,
+          "127.0.0.1:8204": 268
+        },
+        "error_kinds": {}
+      },
+      {
+        "n": 2,
+        "run": 1,
+        "level_start": "2026-12-19T04:56:29.459Z",
+        "requests": 4268,
+        "errors": 0,
+        "ok": 4268,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 71.1333,
+        "p95_ms": 31,
+        "p50_ms": 28,
+        "p99_ms": 38,
+        "max_ms": 94,
+        "pass": true,
+        "sent_total": 4968,
+        "per_gpu_ok": {
+          "gpu0": 2126,
+          "gpu1": 2142
+        },
+        "per_upstream_ok": {
+          "127.0.0.1:8101": 529,
+          "127.0.0.1:8102": 534,
+          "127.0.0.1:8103": 528,
+          "127.0.0.1:8104": 535,
+          "127.0.0.1:8201": 538,
+          "127.0.0.1:8202": 536,
+          "127.0.0.1:8203": 532,
+          "127.0.0.1:8204": 536
+        },
+        "error_kinds": {}
+      },
+      {
+        "n": 4,
+        "run": 1,
+        "level_start": "2026-12-19T04:57:39.584Z",
+        "requests": 8593,
+        "errors": 0,
+        "ok": 8593,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 143.2167,
+        "p95_ms": 30,
+        "p50_ms": 28,
+        "p99_ms": 34,
+        "max_ms": 62,
+        "pass": true,
+        "sent_total": 10036,
+        "per_gpu_ok": {
+          "gpu0": 4283,
+          "gpu1": 4310
+        },
+        "per_upstream_ok": {
+          "127.0.0.1:8101": 1077,
+          "127.0.0.1:8102": 1068,
+          "127.0.0.1:8103": 1074,
+          "127.0.0.1:8104": 1064,
+          "127.0.0.1:8201": 1076,
+          "127.0.0.1:8202": 1078,
+          "127.0.0.1:8203": 1078,
+          "127.0.0.1:8204": 1078
+        },
+        "error_kinds": {}
+      },
+      {
+        "n": 8,
+        "run": 1,
+        "level_start": "2026-12-19T04:58:49.794Z",
+        "requests": 16240,
+        "errors": 0,
+        "ok": 16240,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 270.6667,
+        "p95_ms": 31,
+        "p50_ms": 29,
+        "p99_ms": 33,
+        "max_ms": 41,
+        "pass": true,
+        "sent_total": 18865,
+        "per_gpu_ok": {
+          "gpu0": 8120,
+          "gpu1": 8120
+        },
+        "per_upstream_ok": {
+          "127.0.0.1:8101": 2030,
+          "127.0.0.1:8102": 2030,
+          "127.0.0.1:8103": 2030,
+          "127.0.0.1:8104": 2030,
+          "127.0.0.1:8201": 2030,
+          "127.0.0.1:8202": 2030,
+          "127.0.0.1:8203": 2030,
+          "127.0.0.1:8204": 2030
+        },
+        "error_kinds": {}
+      },
+      {
+        "n": 16,
+        "run": 1,
+        "level_start": "2026-12-19T05:00:00.098Z",
+        "requests": 22370,
+        "errors": 0,
+        "ok": 22370,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 372.8333,
+        "p95_ms": 44,
+        "p50_ms": 42,
+        "p99_ms": 47,
+        "max_ms": 422,
+        "pass": true,
+        "sent_total": 26146,
+        "per_gpu_ok": {
+          "gpu0": 11171,
+          "gpu1": 11199
+        },
+        "per_upstream_ok": {
+          "127.0.0.1:8101": 2785,
+          "127.0.0.1:8102": 2795,
+          "127.0.0.1:8103": 2796,
+          "127.0.0.1:8104": 2795,
+          "127.0.0.1:8201": 2802,
+          "127.0.0.1:8202": 2798,
+          "127.0.0.1:8203": 2793,
+          "127.0.0.1:8204": 2806
+        },
+        "error_kinds": {}
+      },
+      {
+        "n": 32,
+        "run": 1,
+        "level_start": "2026-12-19T05:01:10.468Z",
+        "requests": 24585,
+        "errors": 0,
+        "ok": 24585,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 409.75,
+        "p95_ms": 84,
+        "p50_ms": 78,
+        "p99_ms": 132,
+        "max_ms": 143,
+        "pass": true,
+        "sent_total": 28649,
+        "per_gpu_ok": {
+          "gpu0": 12269,
+          "gpu1": 12316
+        },
+        "per_upstream_ok": {
+          "127.0.0.1:8101": 3122,
+          "127.0.0.1:8102": 3052,
+          "127.0.0.1:8103": 2966,
+          "127.0.0.1:8104": 3129,
+          "127.0.0.1:8201": 2880,
+          "127.0.0.1:8202": 3188,
+          "127.0.0.1:8203": 3160,
+          "127.0.0.1:8204": 3088
+        },
+        "error_kinds": {}
+      },
+      {
+        "n": 48,
+        "run": 1,
+        "level_start": "2026-12-19T05:02:20.909Z",
+        "requests": 26564,
+        "errors": 0,
+        "ok": 26564,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 442.7333,
+        "p95_ms": 166,
+        "p50_ms": 106,
+        "p99_ms": 180,
+        "max_ms": 345,
+        "pass": true,
+        "sent_total": 30850,
+        "per_gpu_ok": {
+          "gpu0": 13326,
+          "gpu1": 13238
+        },
+        "per_upstream_ok": {
+          "127.0.0.1:8101": 3222,
+          "127.0.0.1:8102": 2830,
+          "127.0.0.1:8103": 3427,
+          "127.0.0.1:8104": 3847,
+          "127.0.0.1:8201": 3512,
+          "127.0.0.1:8202": 2827,
+          "127.0.0.1:8203": 3365,
+          "127.0.0.1:8204": 3534
+        },
+        "error_kinds": {}
+      },
+      {
+        "n": 64,
+        "run": 1,
+        "level_start": "2026-12-19T05:03:31.376Z",
+        "requests": 25857,
+        "errors": 0,
+        "ok": 25857,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 430.95,
+        "p95_ms": 218,
+        "p50_ms": 150,
+        "p99_ms": 243,
+        "max_ms": 420,
+        "pass": true,
+        "sent_total": 30234,
+        "per_gpu_ok": {
+          "gpu0": 12957,
+          "gpu1": 12900
+        },
+        "per_upstream_ok": {
+          "127.0.0.1:8101": 3133,
+          "127.0.0.1:8102": 3401,
+          "127.0.0.1:8103": 3500,
+          "127.0.0.1:8104": 2923,
+          "127.0.0.1:8201": 3341,
+          "127.0.0.1:8202": 2994,
+          "127.0.0.1:8203": 3479,
+          "127.0.0.1:8204": 3086
+        },
+        "error_kinds": {}
+      },
+      {
+        "n": 96,
+        "run": 1,
+        "level_start": "2026-12-19T05:04:41.829Z",
+        "requests": 24817,
+        "errors": 0,
+        "ok": 24817,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 413.6167,
+        "p95_ms": 291,
+        "p50_ms": 229,
+        "p99_ms": 348,
+        "max_ms": 526,
+        "pass": true,
+        "sent_total": 28932,
+        "per_gpu_ok": {
+          "gpu0": 12433,
+          "gpu1": 12384
+        },
+        "per_upstream_ok": {
+          "127.0.0.1:8101": 3257,
+          "127.0.0.1:8102": 2988,
+          "127.0.0.1:8103": 3023,
+          "127.0.0.1:8104": 3165,
+          "127.0.0.1:8201": 3183,
+          "127.0.0.1:8202": 3157,
+          "127.0.0.1:8203": 3128,
+          "127.0.0.1:8204": 2916
+        },
+        "error_kinds": {}
+      },
+      {
+        "n": 128,
+        "run": 1,
+        "level_start": "2026-12-19T05:05:52.387Z",
+        "requests": 24249,
+        "errors": 0,
+        "ok": 24249,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 404.15,
+        "p95_ms": 346,
+        "p50_ms": 314,
+        "p99_ms": 399,
+        "max_ms": 567,
+        "pass": true,
+        "sent_total": 28380,
+        "per_gpu_ok": {
+          "gpu0": 12037,
+          "gpu1": 12212
+        },
+        "per_upstream_ok": {
+          "127.0.0.1:8101": 2961,
+          "127.0.0.1:8102": 3125,
+          "127.0.0.1:8103": 2979,
+          "127.0.0.1:8104": 2972,
+          "127.0.0.1:8201": 3008,
+          "127.0.0.1:8202": 3065,
+          "127.0.0.1:8203": 3130,
+          "127.0.0.1:8204": 3009
+        },
+        "error_kinds": {}
+      },
+      {
+        "n": 192,
+        "run": 1,
+        "level_start": "2026-12-19T05:07:03.033Z",
+        "requests": 22977,
+        "errors": 0,
+        "ok": 22977,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 382.95,
+        "p95_ms": 534,
+        "p50_ms": 499,
+        "p99_ms": 699,
+        "max_ms": 921,
+        "pass": false,
+        "sent_total": 26663,
+        "per_gpu_ok": {
+          "gpu0": 11408,
+          "gpu1": 11569
+        },
+        "per_upstream_ok": {
+          "127.0.0.1:8101": 2864,
+          "127.0.0.1:8102": 2808,
+          "127.0.0.1:8103": 2880,
+          "127.0.0.1:8104": 2856,
+          "127.0.0.1:8201": 2904,
+          "127.0.0.1:8202": 2880,
+          "127.0.0.1:8203": 2909,
+          "127.0.0.1:8204": 2876
+        },
+        "error_kinds": {}
+      },
+      {
+        "n": 256,
+        "run": 1,
+        "level_start": "2026-12-19T05:08:13.833Z",
+        "requests": 22220,
+        "errors": 0,
+        "ok": 22220,
+        "error_rate_pct": 0.0,
+        "throughput_rps": 370.3333,
+        "p95_ms": 729,
+        "p50_ms": 690,
+        "p99_ms": 953,
+        "max_ms": 1139,
+        "pass": false,
+        "sent_total": 26062,
+        "per_gpu_ok": {
+          "gpu0": 11308,
+          "gpu1": 10912
+        },
+        "per_upstream_ok": {
+          "127.0.0.1:8101": 2830,
+          "127.0.0.1:8102": 2836,
+          "127.0.0.1:8103": 2820,
+          "127.0.0.1:8104": 2822,
+          "127.0.0.1:8201": 2700,
+          "127.0.0.1:8202": 2759,
+          "127.0.0.1:8203": 2758,
+          "127.0.0.1:8204": 2695
+        },
+        "error_kinds": {}
+      }
+    ],
+    "ladder_complete": true,
+    "levels_expected": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      48,
+      64,
+      96,
+      128,
+      192,
+      256
+    ],
+    "at_capacity": {
+      "n": 128,
+      "p95_ms": 346,
+      "throughput_rps": 404.15,
+      "error_rate_pct": 0.0
+    },
+    "peak_throughput_rps": 442.7333
+  },
+  "failover": {
+    "n_users": 64,
+    "run": 1,
+    "t0_utc": "2026-12-19T05:10:27.271Z",
+    "stop_utc": "2026-12-19T05:10:57.270Z",
+    "stop_offset_s": 29.999,
+    "restart_utc": "2026-12-19T05:11:57.777Z",
+    "stopped_upstreams": [
+      "127.0.0.1:8201",
+      "127.0.0.1:8202",
+      "127.0.0.1:8203",
+      "127.0.0.1:8204"
+    ],
+    "errors_0_30": 0,
+    "errors_30_40": 0,
+    "errors_40_90": 0,
+    "requests_0_30": 12514,
+    "requests_30_40": 2034,
+    "requests_40_90": 9598,
+    "pass": true
+  }
+}
